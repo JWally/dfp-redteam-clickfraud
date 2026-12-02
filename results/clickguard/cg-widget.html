@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ClickGuard verification</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#29282a;overflow:hidden}
+@property --cg-shield-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes cg-spin{to{--cg-shield-angle:360deg}}
+@keyframes cg-flash{0%,50%{opacity:1}100%{opacity:0}}
+@keyframes cg-square{0%,12.67%{opacity:1;transform:scale(1.25)}16.67%{opacity:.22;transform:scale(1)}100%{opacity:.22;transform:scale(1)}}
+@keyframes cg-pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes cg-label-in{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+#shell{position:relative;isolation:isolate;width:100%;min-height:36px;border-radius:12px;padding:12px;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid transparent}
+#shell[data-state="verifying"]{background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--cg-shield-angle,0deg),#e1e1e1 0deg,#e1e1e1 120deg,rgb(85,75,253) 240deg,#e1e1e1 360deg) border-box;animation:cg-spin 1.8s linear infinite}
+#shell[data-state="success"],#shell[data-state="failure"],#shell[data-state="complete"]{border:1px solid #e1e1e1}
+#shell[data-state="success"]::before{content:"";position:absolute;inset:-1px;border-radius:12px;border:1.5px solid rgb(85,75,253);pointer-events:none;animation:cg-flash 800ms ease-out forwards}
+#visual{width:28px;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.squares{display:none;grid-template-columns:repeat(2,5px);grid-template-rows:repeat(3,5px);gap:3px}
+#shell[data-state="verifying"] .squares{display:grid}
+.squares span{display:block;width:5px;height:5px;border-radius:2px;background:rgb(85,75,253);opacity:.22;animation:cg-square 900ms linear infinite}
+.squares span:nth-child(1){animation-delay:0ms}
+.squares span:nth-child(2){animation-delay:150ms}
+.squares span:nth-child(3){animation-delay:750ms}
+.squares span:nth-child(4){animation-delay:300ms}
+.squares span:nth-child(5){animation-delay:600ms}
+.squares span:nth-child(6){animation-delay:450ms}
+.badge{display:none;width:24px;height:24px;align-items:center;justify-content:center;border-radius:6px;animation:cg-pop 320ms cubic-bezier(.34,1.56,.64,1) backwards}
+#shell[data-state="success"] .badge.success{display:inline-flex;background:rgba(85,75,253,.15);color:rgb(85,75,253);box-shadow:inset 0 0 0 1px rgba(85,75,253,.45)}
+#shell[data-state="failure"] .badge.failure{display:inline-flex;background:rgba(240,68,56,.15);color:rgb(240,68,56);box-shadow:inset 0 0 0 1px rgba(240,68,56,.45)}
+#shell[data-state="complete"] .badge.complete{display:inline-flex;background:rgba(120,120,128,.14);color:#6b7280;box-shadow:inset 0 0 0 1px rgba(120,120,128,.4)}
+#label{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;font-size:13px;font-weight:500;color:#29282a}
+#label span{display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:cg-label-in 200ms ease-out}
+#shell[data-state="verifying"] .l-verifying{display:block}
+#shell[data-state="success"] .l-success{display:block}
+#shell[data-state="failure"] .l-failure{display:block}
+#shell[data-state="complete"] .l-complete{display:block}
+#brand{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;color:#29282a}
+#brand svg{height:14px;width:auto;display:inline-block;flex-shrink:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div id="shell" data-state="verifying" role="status" aria-live="polite" aria-busy="true">
+  <div id="visual">
+    <div class="squares" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <span class="badge success" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 L6.5 11.5 L12.5 5"/></svg></span>
+    <span class="badge failure" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4 L12 12"/><path d="M12 4 L4 12"/></svg></span>
+    <span class="badge complete" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 L6.5 11.5 L12.5 5"/></svg></span>
+  </div>
+  <div id="label">
+    <span class="l-verifying">Verifying…</span>
+    <span class="l-success">Verified</span>
+    <span class="l-complete">Verification complete</span>
+    <span class="l-failure">Verification failed</span>
+  </div>
+  <div id="brand">
+    <svg viewBox="0 0 12635 1948" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M642 669L789 628C799 625 817 625 827 628L974 669C984 673 1002 675 1013 675H1214C1225 675 1234 666 1234 655V522C1234 511 1225 500 1214 497L827 388C816 384 799 384 789 388L401 497C391 500 382 511 382 522V1236C382 1247 389 1261 399 1266L791 1502C800 1508 816 1508 825 1502L1217 1266C1227 1260 1234 1247 1234 1236V1181C1234 1170 1225 1161 1214 1161H1014C1003 1161 986 1166 976 1171L825 1261C816 1267 800 1267 791 1261L640 1171C630 1165 623 1151 623 1141V695C623 684 631 672 642 669Z"/><path d="M1584 214L839 4C822 -1 794 -1 777 4L31 214C15 218 1 237 1 254V1439C1 1456 13 1478 28 1487L781 1941C796 1950 821 1950 836 1941L1588 1487C1603 1478 1616 1456 1616 1439V830C1616 812 1601 798 1584 798H841C823 798 809 813 809 830V1007C809 1025 823 1039 841 1039H1343C1360 1039 1374 1054 1374 1071V1302C1374 1320 1362 1342 1347 1351L836 1659C821 1668 796 1668 781 1659L269 1351C254 1342 242 1320 242 1302V428C242 410 256 391 273 387L777 244C794 239 822 239 839 244L1344 387C1360 391 1374 410 1374 428V642C1374 660 1389 674 1406 674H1583C1601 674 1615 660 1615 642V254C1615 236 1601 218 1584 214Z"/><path d="M2961 1435C2684 1435 2513 1227 2513 970C2513 713 2683 500 2954 500C3081 500 3185 545 3270 633L3468 460C3342 310 3183 240 2954 240C2521 240 2222 567 2222 970C2222 1374 2537 1697 2954 1697C3199 1697 3380 1603 3486 1474L3281 1299C3199 1389 3097 1435 2960 1435Z"/><path d="M3852 205H3581V1671H3852V205Z"/><path d="M4283 627H4012V1671H4283V627Z"/><path d="M4147 221C4055 221 3984 294 3984 380C3984 466 4055 540 4147 540C4240 540 4310 470 4310 380C4310 289 4242 221 4147 221Z"/><path d="M4960 847C5052 847 5133 893 5181 966L5389 796C5301 673 5147 599 4956 601C4637 603 4403 846 4403 1149C4403 1452 4642 1697 4942 1697C5147 1697 5291 1623 5389 1496L5193 1326C5138 1398 5070 1450 4966 1450C4793 1450 4675 1312 4675 1149C4675 985 4787 847 4960 847Z"/><path d="M6544 627H6159L5767 1048V205H5496V1671H5767V1175L6186 1671H6546L6052 1113L6544 627Z"/><path d="M7236 868V1121L7698 1117C7666 1335 7525 1440 7303 1440C7032 1440 6861 1227 6861 970C6861 713 7032 501 7303 501C7433 501 7542 551 7618 633L7819 461C7702 318 7542 240 7303 240C6885 240 6570 567 6570 971C6570 1374 6886 1697 7303 1697C7720 1697 7979 1414 7979 1025C7979 981 7975 910 7969 869H7237Z"/><path d="M8796 1199C8796 1380 8694 1458 8579 1458C8444 1458 8370 1380 8370 1199V627H8099V1265C8099 1528 8272 1695 8497 1695C8660 1695 8754 1634 8804 1514V1670H9067V627H8796V1199Z"/><path d="M10035 791C9978 679 9884 605 9704 605C9416 605 9188 851 9188 1152C9188 1454 9416 1697 9704 1697C9890 1697 9985 1618 10041 1500V1670H10304V627H10035V791ZM9747 1452C9575 1452 9459 1309 9459 1150C9459 991 9575 849 9747 849C9920 849 10041 990 10041 1152C10041 1314 9926 1451 9747 1451Z"/><path d="M10727 825V627H10464V1671H10735V1137C10735 962 10856 858 11012 858H11050V603C10870 593 10763 675 10728 826L10727 825Z"/><path d="M11895 787C11839 677 11745 605 11566 605C11279 605 11050 851 11050 1153C11050 1454 11279 1697 11566 1697C11752 1697 11847 1618 11903 1500V1670H12166V205H11895V787ZM11610 1452C11438 1452 11321 1309 11321 1150C11321 991 11438 849 11610 849C11783 849 11903 990 11903 1152C11903 1314 11789 1451 11610 1451Z"/></svg>
+  </div>
+</div>
+<script>
+(function(){
+  var shell=document.getElementById('shell');
+  function setState(s){
+    if(s!=='verifying'&&s!=='success'&&s!=='failure'&&s!=='complete')return;
+    shell.setAttribute('data-state',s);
+    shell.setAttribute('aria-busy',s==='verifying'?'true':'false');
+    reportHeight();
+  }
+  function reportHeight(){
+    try{parent.postMessage({type:'cg-resize',height:document.documentElement.scrollHeight},'*');}catch(e){}
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='cg-state')return;
+    setState(e.data.status);
+  });
+  window.addEventListener('load',function(){
+    reportHeight();
+    try{parent.postMessage({type:'cg-ready'},'*');}catch(e){}
+  });
+  if(window.ResizeObserver){new ResizeObserver(reportHeight).observe(shell);}
+})();
+</script>
+</body>
+</html>

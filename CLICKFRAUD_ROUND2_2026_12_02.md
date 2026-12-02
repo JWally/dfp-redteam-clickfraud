@@ -11,7 +11,7 @@ extract what to keep/chuck/harden (see `CLICKFRAUD_LEARNINGS_2026_12_01.md`).
 | **DoubleVerify** | 🟢 **live** — `signals/{bsc,ids,vlp}/pub.json` readable JSON (ABS/BSC blocklists, DVR visitor id); `tps.doubleverify.com/visit.js` server-rendered config (fd/ee blocks); `event.jpg` measurement; `dv-measurements11498.js` (canvas/webgl fingerprint) | 🟢 **live, accepted** — `signals` endpoints ignore the `token` entirely: replay / tampered-URL / **bogus token all 200 + fresh data** | 🔴 visitor id `DVR` is line-item-scoped (server-assigned), not a trust identity | `results/dv/` |
 | **ClickPatrol** | 🟢 **live** — `trck-002.clckptrl.com/?uid=<GUID>&u=<url>&visitor_id=cp_<ts><rand>&session_id=…` beacon; `cp-core.js` (dataLayer hook, CLICK_KEYS, extended cookies `_ga/_fbc/_gcl_*`) | 🟢 **live, accepted** — forged `uid`/`visitor_id`/`session_id`/`u` → **200** (client-mintable identity; garbage values accepted) | 🟢 `visitor_id=cp_…` is **client-minted** per run | `results/clickpatrol/` |
 | **Adscore** | 🟢 **live (platform bundle)** — `c.adsco.re` bundle (canvas/webgl/UA/timing probes); `4/6.adsco.re` **return IPv4/IPv6 + hash** (server-issued echo); `:2087` port probes; **minted per-visitor probe subdomains** (`<id>.n4/l4/s4.adsco.re`); `cid` visitor id | 🟡 client signals readable/editable pre-beacon; **verdict path key-gated** (`adsco.re/p` → 402 Invalid API key; 421 on short body) — minted domains accept hits but are probes, not a verdict | 🔴 key-gated gate | `results/adscore/` |
-| ClickGUARD | 🟢 sensor bundle (120 KB obfuscated, `api.clickguard.ai`); **`/v1/pow.wasm` (1.7 KB real WASM PoW!)** + `/v1/widget`; full fingerprint set | 🟡 not live-captured (no merchant deployment found; sensor is Cloudflare-fronted + per-account) | — | `c-adsco` n/a |
+| ClickGUARD | 🟢 **live** — `api.clickguard.ai/v1/api.js` (120 KB obfuscated) fully deobfuscated; **`/v1/pow.wasm` (1.7 KB) reverse-engineered: standard SHA-256 hashcash** (`SHA256("seed:nonce")` must have `difficulty>>1` leading zero bytes + nibble if odd); `v1/challenge` flow mapped (signals → `{action,seed,difficulty,token}` → if `pow` solve+re-POST) | 🟢 **live, accepted** — `v1/challenge` **does not validate the sitekey** (fake `cg_demo_fake_key_0001` → 200 + signed token); full 31 KB signal body forgeable/replayable | 🟡 **PoW not forgeable** (server re-verifies: garbage `pow` → `action:block`) but **token freely mintable for any sitekey** (HMAC-signed, score 0.86 `confirmed_bot` served even to a forged key) | `results/clickguard/` |
 | **Lunio** | 🔴 **account-gated** — script URL per-account minted; `api.lunio.ai/v1/score` → **403**; all `cdn.lunio.ai/*.js` paths 404; "cookieless encrypted click data" claim = payload sealed, no account to observe | 🔴 | 🔴 | — |
 
 ## 5-vendor highlights (what makes each one tick)
@@ -57,13 +57,38 @@ extract what to keep/chuck/harden (see `CLICKFRAUD_LEARNINGS_2026_12_01.md`).
   path* requires a key and the IP-echo hash is server-issued — the best
   anti-tamper of the round.
 
-### ClickGUARD — the sleeper (WASM proof-of-work)
+### ClickGUARD — the sleeper (WASM proof-of-work, fully cracked)
 - `api.clickguard.ai/v1/api.js` (120 KB, obfuscator.io) → **`/v1/pow.wasm`**
-  (1.7 KB REEL WASM PoW module, fetchable) + `/v1/widget` renderer
+  (1.7 KB real WASM PoW module, fetchable) + `/v1/widget` renderer
   (banner UI), full fingerprint set (canvas/webgl/hwConc/deviceMemory/webdriver/
-  touch/screen/lang/platform/tz)
-- No public merchant deployment found on urlscan (Cloudflare-fronted,
-  per-account); sensor behavior not live-captured this round.
+  touch/screen/lang/platform/tz). String table (693 entries) + decoder extracted
+  and the whole bundle deobfuscated (`results/clickguard/cg-api-deobfuscated.js`).
+- **PoW algorithm (recovered from `wasm2wat` disassembly + live verification):**
+  `solve(seedLen, difficulty) -> nonce` where `difficulty` is in **bytes-ish
+  units** — `n = difficulty >> 1` digest bytes must be zero, plus if odd, the
+  next nibble (`digest[n] & 0xF0`) must be zero. It hashes `"seed:nonce"` with
+  **standard SHA-256** (K-table at offset 1024, digest written at 640). The JS
+  wrapper then hex-encodes the `"seed:nonce"` string from memory as the `hash`.
+  Verified: wasm `solve` == Node `crypto.sha256` model on 4 cases
+  (`ab`/2→19, `xyz`/4→1491, `hello`/4→39366, `a`/1→0). Cost ≈ 2^(4·difficulty)
+  hashes; difficulty 4 ≈ 2^16 hashes ≈ 17 ms in Node.
+  (Early "nonce 80 / 55688" numbers were artifacts — `mem.fill(0)` had wiped the
+  SHA-256 K-constants; a fresh instance gives the clean numbers above.)
+- **Challenge flow** (`_0x4281bb`): `POST /v1/challenge` with the fingerprint
+  body → response `{action, seed?, difficulty?, token}`; if `action==="pow"`
+  solve locally and re-POST `{pow:{nonce,hash}}` (≤3 retries); `block` = blocked.
+- **Mint verdict (proven live):**
+  - **The sitekey is NOT validated** — a fake `cg_demo_fake_key_0001` on a
+    control page got `200` + a **signed HMAC token**
+    `{"t":…,"r":…,"s":<session>,"score":0.86,"verdict":"confirmed_bot"}` with
+    `action:"allow"`. Tokens are freely mintable for any sitekey string.
+  - **The PoW itself is not forgeable** — the server re-verifies: submitting any
+    parseable `pow:{nonce,hash}` with a non-empty hash that fails → `action:"block"`;
+    empty/malformed `pow` → same as no pow (allowed). A bot can't skip the work —
+    but the work is trivial (our Node solver does it in ms), so the PoW raises
+    attacker cost ~2^(4·difficulty) hashes, nothing more.
+  - The verdict token is **HMAC-signed server-side** — payload can't be forged,
+    but any unauthenticated client can obtain one for a fake sitekey.
 
 ### Lunio — sealed by design (account-gated)
 - "Cookieless + encrypted click data" → script URL minted per account, data
@@ -81,6 +106,9 @@ extract what to keep/chuck/harden (see `CLICKFRAUD_LEARNINGS_2026_12_01.md`).
 - **Server-rendered config script** (DV `visit.js`): the client executes what
   the server says — the "tag decision" lives server-side.
 - **WASM PoW** (ClickGUARD `/v1/pow.wasm`): cost-gated verification client-side.
+  ClickGUARD got the *verification* right — the server re-hashes the submitted
+  nonce and rejects bad proofs (`action:block`). If you ship a PoW, do this:
+  the wasm is public, so the only thing protecting you is server-side re-check.
 - **Line-item scoping** (DV `signals/*`): return publisher-scoped blocklists
   to the client (not fraud secrets) — even a leaked token leaks little.
 
@@ -91,6 +119,13 @@ extract what to keep/chuck/harden (see `CLICKFRAUD_LEARNINGS_2026_12_01.md`).
   checked, any "security" from it is theater.
 - **Plaintext landing+click beacons** (ClickPatrol `?uid=&u=&visitor_id=` GCD)
   — readable and forgeable end to end.
+- **Unvalidated sitekeys** (ClickGUARD `v1/challenge`) — the whole fingerprint
+  + PoW machinery is pointless if the *sitekey* (the one credential that ties a
+  request to a real customer) is never checked. A fake key got a signed token
+  with a real verdict. Gate on sitekey *first*, then fingerprint.
+- **PoW as a bot *detector*** (ClickGUARD) — PoW is a cost gate, not a signal.
+  Our Node solver reproduces the wasm in ms; a real bot does the same. PoW only
+  buys you ~2^(4·difficulty) hashes of friction.
 
 **HARDEN (for our own stack)**
 - Combine the three patterns that held: **server-issued identity + per-session
@@ -100,13 +135,20 @@ extract what to keep/chuck/harden (see `CLICKFRAUD_LEARNINGS_2026_12_01.md`).
 - Return **scoped, non-secret data** to the client (DV line-item blocklists:
   fine) and keep **real verdicts** server-side (nobody here exposes a usable
   verdict — and the ones that did, like TrafficGuard, we forged).
+- If you ship a PoW, **verify it server-side by re-hashing** (ClickGUARD does
+  this — the one genuinely-not-forgeable piece we found this round), but treat
+  it as rate-limiting, not as bot detection.
 
 ## Scripts/artifacts
 
 - `scripts/doubleverify-sweep.mjs`, `doubleverify-tamper.mjs`
 - `scripts/clickpatrol-sweep.mjs`, `clickpatrol-tamper.mjs`
 - `scripts/adscore-sweep.mjs`
+- `scripts/cg-pow-solve.mjs` (standalone ClickGUARD PoW solver + verifier),
+  `scripts/cg-challenge.mjs` (drives the v1/challenge flow end-to-end)
 - `results/dv/` (sweep + tamper + 425KB measurements bundle)
 - `results/clickpatrol/` (sweep)
 - `results/adscore/` (98KB c.adsco bundle + control-page sweep)
-- ClickGUARD / Lunio: recon-only this round (account/deployment-gated).
+- `results/clickguard/` (pow.wasm + wasm2wat disassembly, 31KB captured signals
+  body, deobfuscated api.js, widget HTML)
+- Lunio: recon-only this round (account/deployment-gated).
