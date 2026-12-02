@@ -1,0 +1,40 @@
+{
+  "target": "https://www.thedividendmachine.com/digital-newsletters",
+  "events": [
+    {
+      "ts": 1796177244876,
+      "before": {
+        "bih": "true",
+        "bipe": "true",
+        "bua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "buad": "{\"architecture\":\"x86\",\"bitness\":\"64\",\"brands\":[{\"brand\":\"HeadlessChrome\",\"version\":\"159\"},{\"brand\":\"Not/A)Brand\",\"version\":\"8\"},{\"brand\":\"Chromium\",\"version\":\"159\"}],\"fullVersionList\":[{\"brand\":\"HeadlessChrome\",\"version\":\"159.0.8154.6\"},{\"brand\":\"Not/A)Brand\",\"version\":\"8.0.0.0\"},{\"brand\":\"Chromium\",\"version\":\"159.0.8154.6\"}],\"mobile\":false,\"model\":\"\",\"platform\":\"Linux\",\"platformVersion\":\"\"}",
+        "bf": "faca60fb498324f1e191d27bbe60c1ce",
+        "bdnt": "not available",
+        "bsr": "900,1440",
+        "bhc": "12",
+        "bts": "0, false, false"
+      },
+      "after": {
+        "bih": "false",
+        "bipe": "false",
+        "bf": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "buadBrands": "{\"architecture\":\"x86\",\"bitness\":\"64\",\"brands\":[{\"brand\":\"Chrome\",\"version\":\"159\"},{\"brand\":\"Not/A)Brand\",\"version\":\"8\"},{\"brand\":\"Chromium\",\"version\":\"159\"}],\"fullVersionList\":[{\"brand\":\"Chrome\",\"vers",
+        "bua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/13"
+      }
+    }
+  ],
+  "resp": [
+    {
+      "s": 200,
+      "body": "{\"status_code\":200,\"message\":\"success\",\"execution_time_ms\":47}"
+    },
+    {
+      "s": 200,
+      "body": "{\"status_code\":200,\"message\":\"success\",\"execution_time_ms\":43}"
+    },
+    {
+      "s": 200,
+      "body": "{\"status_code\":200,\"message\":\"success\",\"execution_time_ms\":56}"
+    }
+  ]
+}

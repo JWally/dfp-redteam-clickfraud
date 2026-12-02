@@ -21,9 +21,10 @@ bot-detection / automation-detection / hardening playbook (see
   getResult()/getRuleSets()/queryResult()` — the verdict is *queryable from the
   client* (response-ID pattern, 15-min TTL, single-use result).
 - Live instance found: `homebuilderworld.com` → `instance=1278523468`
-  (domain-locked — direct fetch returns `{"error":"Instance disabled"}`).
-- **Verdict:** server-issued via response-ID indirection; the client is a
-  *holder of a claim*, not a mint. Hardest part is the instance/domain lock.
+  (domain-locked — direct fetch returns `{"error":"Instance disabled"}`; no
+  live `request→result` payload was captured).
+- **Scope note:** architecture documented from vendor docs + endpoint probes;
+  **no live capture / tamper performed**.
 
 ## 2. TrafficGuard (`tgtag.io` / `api.trafficguard.ai`)
 
@@ -38,6 +39,11 @@ bot-detection / automation-detection / hardening playbook (see
   `sipa/sila` session ids, GA/linkedin params, landing page/url/title.
 - Server response: `{"status_code":200,"message":"success"}` — **no verdict in
   the client response** (decision is server-side from collected signals).
+- **🟢 Tamper (proven live)**: `trafficguard-tamper.mjs` flipped `bih`/`bipe`
+  to false, laundered `HeadlessChrome→Chrome` in UA + UA-CH brands/
+  fullVersionList, and blanked the `bf` fingerprint hash — server accepted
+  all three rewritten POSTs (**200**). Artifacts:
+  `results/trafficguard-live-sweep.json`, `results/trafficguard-live-tamper.json`.
 - **Embedded fingerprint library:** tg.js bundles a full copy of **FingerprintJS**
   (open-source) — `sourcesToLoad: [touchSupport, userAgentData, languages,
   colorDepth, deviceMemory, devicePixelRatio, hardwareConcurrency,
@@ -70,14 +76,19 @@ bot-detection / automation-detection / hardening playbook (see
 
 ---
 
-## Verdict summary
+## Verdict summary (proven results only)
 
-| Vendor | Read payload | Tamper | Mint identity | Sensor class |
+| Vendor | Read payload | Tamper | Mint identity | Evidence |
 |---|---:|---:|---:|---|
-| Anura | 🔴 opaque (server result) | 🔴 | 🔴 (instance lock) | server-issued claim (response-ID) |
-| TrafficGuard | 🟢 full plaintext POST | 🟡 client signals editable; verdict server-side | 🟡 cookie-less; pid-gated | client-collect, server-decide (FPJS-bundled) |
-| ClickCease | 🟢 hop params plaintext | 🟢 (302 hop) | 🔴 (server IP logic) | click-verification hop, server-side |
-| Spider AF | 🟡 partial (tracker-gated) | 🟡 | 🟡 | tracker + form-verdict |
+| **TrafficGuard** | 🟢 **live plaintext** (`validate/event` POST) | 🟢 **live, accepted (200)** — `bih/bipe` flipped, `HeadlessChrome→Chrome` UA+UA-CH, `bf` hash blanked | 🟡 not minted (pid-gated) | `results/trafficguard-live-sweep.json`, `results/trafficguard-live-tamper.json` |
+| Anura | 🔴 not captured live (instance domain-locked; flow documented from vendor docs) | 🔴 not run | 🔴 | `results/anura-hbw-sweep.json` |
+| ClickCease | ⚠️ 302 hop observed with a test id only — no live merchant beacon | 🔴 not run | 🔴 | — |
+| Spider AF | ⚠️ `/u` bootstrap only (36 B); real sensor tracker-gated | 🔴 not run | 🔴 | `results/spideraf-u-bootstrap.js` |
+
+Only **TrafficGuard** carries proven read + tamper results. The other three are
+recon/doc-grade: the read grades reflect *what the sensor looks like*, not a
+captured payload. Anura's flow and ClickCease/Spider AF shapes are documented
+from vendor sources and endpoint probes, not live captures.
 
 Scripts: `anura-sweep.mjs`, `trafficguard-sweep.mjs`.
 Artifacts: `results/`.
