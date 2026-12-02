@@ -1,0 +1,21 @@
+{
+  "target": "https://www.healthline.com/health/mens-health/how-to-masturbate-for-men",
+  "events": [],
+  "resp": [
+    {
+      "s": 200,
+      "u": "https://pub.doubleverify.com/dvtag/signals/bsc/pub.json?ctx=20447058&cmp=DV1208979&url=https%3A%2F%2Fhealthline.com%2Fhealth%2Fmens-health%2Fhow-to-masturbate-for-men&bsc=1&abs=1&t",
+      "body": "{\"ABS\":[\"51010304\",\"51005079\",\"51001269\",\"51006033\",\"51000292\",\"51009248\",\"51009247\",\"51004902\",\"51009458\",\"51004814\",\"51010015\",\"51010137\",\"51010124\",\"51004857\",\"51004626\",\"51010049\",\"51009293\",\"51009292\",\"51010159\"],\"BSC\":[\"80023001\",\"74031054\",\"74292431\",\"87012038\",\"74291430\",\"84081001\",\"80122001\",\"74032057\"],\"DVR\":[\"srtb_c7046d6e-491f-4445-a1de-0c05947469f6\"]}"
+    },
+    {
+      "s": 200,
+      "u": "https://pub.doubleverify.com/dvtag/signals/ids/pub.json?ctx=20447058&cmp=DV1208979&url=https%3A%2F%2Fhealthline.com&ids=1&token=zHXgAoHg%2F9b2z98HoxCJbnbyP7QAEBFsNc%2FD7fM3gCmvGd9T",
+      "body": "{\"IDS\":[\"1\"],\"DVR\":[\"srti_29d1039e-ce02-4252-917b-37a320932785\"]}"
+    },
+    {
+      "s": 200,
+      "u": "https://pub.doubleverify.com/dvtag/signals/vlp/pub.json?ctx=20447058&cmp=DV1208979&url=https%3A%2F%2Fhealthline.com&vlp=1&tvp=1&slot-0-%2F4788%2Fhl%2Fpagenumber1%2Fout-of-page=1x1&",
+      "body": "[{\"VLP\":[\"1\",\"1x1_1\"],\"TVP\":[\"8-13\",\"1x1_8-13\"]},{\"VLP\":[\"8\",\"728x90_10\",\"1x1_8\",\"970x250_1\",\"1100x250_1\",\"728x250_1\",\"890x250_1\",\"1004x124_3\",\"1005x124_6\",\"720x90_9\",\"1100x213_1\",\"728x188_7\",\"970x90_9\",\"970x119_2\",\"769x91_10\",\"970x120_7\",\"1100x102_6\",\"728x100_1\",\"576x90_10\",\"970x188_4\",\"1100x136_4\"],\"TVP\":[\"21-34\",\"728x90_21-34\",\"1x1_21-34\",\"970x250_13-21\",\"1100x250_13-21\",\"728x250_13-21\",\"890x25"
+    }
+  ]
+}

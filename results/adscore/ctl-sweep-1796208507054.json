@@ -1,0 +1,122 @@
+{
+  "target": "http://127.0.0.1:8699/ctl.html",
+  "sink": {
+    "reqs": [
+      {
+        "m": "GET",
+        "u": "http://c.adsco.re/"
+      },
+      {
+        "m": "POST",
+        "u": "https://jciqr99idqqm.l4.adsco.re/"
+      },
+      {
+        "m": "POST",
+        "u": "https://jciqr99idqqm.n4.adsco.re/"
+      },
+      {
+        "m": "POST",
+        "u": "https://jciqr99idqqm.s4.adsco.re/"
+      },
+      {
+        "m": "GET",
+        "u": "http://adsco.re/p"
+      },
+      {
+        "m": "GET",
+        "u": "https://4.adsco.re/"
+      },
+      {
+        "m": "GET",
+        "u": "https://4.adsco.re:2087/"
+      },
+      {
+        "m": "GET",
+        "u": "https://6.adsco.re/"
+      },
+      {
+        "m": "GET",
+        "u": "https://6.adsco.re:2087/"
+      },
+      {
+        "m": "POST",
+        "u": "http://adsco.re/p"
+      }
+    ],
+    "resp": [
+      {
+        "s": 200,
+        "u": "http://c.adsco.re/",
+        "body": "(function(){window.AdscoreInit=function(Da,O){function Jb(h,b){function d(){this.input=null;this.fa=this.B=this.P=0;this.output=null;this.ga=this.o=this.J=0;this.ua=\"\";this.state=null;this.Ba=2;this.m=0}function c(a,k,e,m,p,r){if(!a)return-2;var w=1;-1===k&&(k=6);0>m?(w=0,m=-m):15<m&&(w=2,m-=16);if(1>p||9<p||8!==e||8>m||15<m||0>k||9<k||0>r||4<r||8===m&&1!==w)return P(a,-2);8===m&&(m=9);var u=new oc;a.state=u;u.h=a;u.status=42;u.G=w;u.j=null;u.Ha=m;u.l=1<<u.Ha;u.aa=u.l-1;u.Da=p+7;u.ra=1<<u.Da;u.Ma=u.ra-1;u.Na=\n~~((u.Da+3-1)/3);u.window=new Uint8Array(2*u.l);u.head=new Uint16Array(u.ra);u.T=new Uint16Array(u.l);u.ta=1<<p+6;u.R=4*u.ta;u.v=new Uint8Array(u.R);u.ea=u.ta;u.Ua=3*(u.ta-1);u.level=k;u.U=r;u.method=e;return f(a)}function f(a){var k=g(a);0===k&&(a=a.state,a.xa=2*a.l,Q(a.head),a.Fa=Ma[a.level].pb,a.Ka=Ma[a.level].lb,a.Pa=Ma[a.level].tb,a.Oa=Ma[a.level].ob,a.g=0,a.C=0,a.i=0,a.A=0,a.u=a.O=2,a.da=0,a.s=0);return k}function g(a){if(l(a))return P(a,-2);a.fa=a.ga=0;a.Ba=2;var k=a.state;k.pending=0;k.ka=\n0;0>k.G&&(k.G=-k.G);k.status=2===k.G?57:k.G?42:113;a.m=2===k.G?0:1;k.N=-2;if(!Kb){var e,m,p;a=Array(16);for(p=m=0;28>p;p++)for(lb[p]=m,e=0;e<1<<mb[p];e++)Na[m++]=p;Na[m-1]=p;for(p=m=0;16>p;p++)for(Ya[p]=m,e=0;e<1<<Za[p];e++)za[m++]=p;for(m>>=7;30>p;p++)for(Ya[p]=m<<7,e=0;e<1<<Za[p]-7;e++)za[256+m++]=p;for(e=0;15>=e;e++)a[e]=0;for(e=0;143>=e;)na[2*e+1]=8,e++,a[8]++;for(;255>=e;)na[2*e+1]=9,e++,a[9]++;for(;279>=e;)na[2*e+1]=7,e++,a[7]++;for(;287>=e;)na[2*e+1]=8,e++,a[8]++;$a(na,287,a);for(e=0;30>e;e++)Oa[2*\ne+1]=5,Oa[2*e]=Lb(e,5);Mb=new nb(na,mb,257,286,15);Nb=new nb(Oa,Za,0,30,15);Ob=new nb([],pc,0,19,7);Kb=!0}k.sa=new ob(k.L,Mb);k.qa=new ob(k.ca,Nb);k.Ia=new ob(k.H,Ob);k.I=0;k.F=0;oa(k);return 0}function l(a){if(!a)return 1;var k=a.state;return!k||k.h!==a||42!==k.status&&57!==k.status&&69!==k.status&&73!==k.status&&91!==k.status&&103!==k.status&&113!==k.status&&666!==k.status?1:0}function v(a,k){for(var e;;){if(0===a.i&&(C(a),0===a.i)){if(0===k)return 1;break}a.u=0;e="
+      },
+      {
+        "s": 204,
+        "u": "https://jciqr99idqqm.n4.adsco.re/",
+        "body": ""
+      },
+      {
+        "s": 200,
+        "u": "http://adsco.re/p",
+        "body": ""
+      },
+      {
+        "s": 200,
+        "u": "https://6.adsco.re:2087/",
+        "body": "2600:1f18:148f:2300:a50d:232a:ec33:a9d,bd4bbfc35e823aeb79259a14f0fd74bb"
+      },
+      {
+        "s": 200,
+        "u": "https://6.adsco.re/",
+        "body": "2600:1f18:148f:2300:a50d:232a:ec33:a9d,bd4bbfc35e823aeb79259a14f0fd74bb"
+      },
+      {
+        "s": 200,
+        "u": "https://4.adsco.re:2087/",
+        "body": "100.55.121.150,9352b4be60a03dbff508fea6e7f794e7"
+      },
+      {
+        "s": 200,
+        "u": "https://4.adsco.re/",
+        "body": "100.55.121.150,9352b4be60a03dbff508fea6e7f794e7"
+      },
+      {
+        "s": 204,
+        "u": "https://jciqr99idqqm.l4.adsco.re/",
+        "body": ""
+      },
+      {
+        "s": 402,
+        "u": "http://adsco.re/p",
+        "body": "{\"status\":\"error\",\"code\":\"request\",\"message\":\"Invalid API key\"}"
+      },
+      {
+        "s": 204,
+        "u": "https://jciqr99idqqm.s4.adsco.re/",
+        "body": ""
+      }
+    ]
+  },
+  "cap": {
+    "xhr": [],
+    "fetch": [],
+    "beacon": [
+      {
+        "ts": 1796208492196,
+        "url": "https://JCIQr99IDQQM.l4.adsco.re/",
+        "data": "undefined"
+      },
+      {
+        "ts": 1796208492196,
+        "url": "https://JCIQr99IDQQM.n4.adsco.re/",
+        "data": "undefined"
+      },
+      {
+        "ts": 1796208492196,
+        "url": "https://JCIQr99IDQQM.s4.adsco.re/",
+        "data": "undefined"
+      }
+    ],
+    "img": [],
+    "ls": null
+  }
+}

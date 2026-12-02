@@ -1,0 +1,19 @@
+{
+  "target": "https://www.bueroservice24.de/",
+  "sink": {
+    "reqs": [],
+    "resp": [
+      {
+        "s": 200,
+        "u": "https://trck-002.clckptrl.com/?uid=A093A9F3-0F76-4480-BC7F-6DB57CAAB7BE&u=https%3A%2F%2Fwww.bueroservice24.de%2F&visitor_id=cp_179620819881219b7d7ca30ec9cd8&session_id=cp_1796208198813057f26b21b291b37",
+        "body": "\n\nwindow.dataLayer = window.dataLayer || [];\n    window.dataLayer.push([]);\n\n"
+      }
+    ]
+  },
+  "cap": {
+    "xhr": [],
+    "fetch": [],
+    "beacon": [],
+    "json": []
+  }
+}
