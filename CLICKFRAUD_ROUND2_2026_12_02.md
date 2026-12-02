@@ -59,6 +59,38 @@ extract what to keep/chuck/harden (see `CLICKFRAUD_LEARNINGS_2026_12_01.md`).
 
 ### ClickGUARD — the sleeper (WASM proof-of-work, fully cracked)
 
+- `api.clickguard.ai/v1/api.js` (120 KB, obfuscator.io) → **`/v1/pow.wasm`**
+  (1.7 KB real WASM PoW module, fetchable) + `/v1/widget` renderer
+  (banner UI), full fingerprint set (canvas/webgl/hwConc/deviceMemory/webdriver/
+  touch/screen/lang/platform/tz). String table (693 entries) + decoder extracted
+  and the whole bundle deobfuscated (`results/clickguard/cg-api-deobfuscated.js`).
+- **PoW algorithm (recovered from `wasm2wat` disassembly + live verification):**
+  `solve(seedLen, difficulty) -> nonce` where `difficulty` is in **bytes-ish
+  units** — `n = difficulty >> 1` digest bytes must be zero, plus if odd, the
+  next nibble (`digest[n] & 0xF0`) must be zero. It hashes `"seed:nonce"` with
+  **standard SHA-256** (K-table at offset 1024, digest written at 640). The JS
+  wrapper then hex-encodes the `"seed:nonce"` string from memory as the `hash`.
+  Verified: wasm `solve` == Node `crypto.sha256` model on 4 cases
+  (`ab`/2→19, `xyz`/4→1491, `hello`/4→39366, `a`/1→0). Cost ≈ 2^(4·difficulty)
+  hashes; difficulty 4 ≈ 2^16 hashes ≈ 17 ms in Node.
+  (Early "nonce 80 / 55688" numbers were artifacts — `mem.fill(0)` had wiped the
+  SHA-256 K-constants; a fresh instance gives the clean numbers above.)
+- **Challenge flow** (`_0x4281bb`): `POST /v1/challenge` with the fingerprint
+  body → response `{action, seed?, difficulty?, token}`; if `action==="pow"`
+  solve locally and re-POST `{pow:{nonce,hash}}` (≤3 retries); `block` = blocked.
+- **Mint verdict (proven live):**
+  - **The sitekey is NOT validated** — a fake `cg_demo_fake_key_0001` on a
+    control page got `200` + a **signed HMAC token**
+    `{"t":…,"r":…,"s":<session>,"score":0.86,"verdict":"confirmed_bot"}` with
+    `action:"allow"`. Tokens are freely mintable for any sitekey string.
+  - **The PoW itself is not forgeable** — the server re-verifies: submitting any
+    parseable `pow:{nonce,hash}` with a non-empty hash that fails → `action:"block"`;
+    empty/malformed `pow` → same as no pow (allowed). A bot can't skip the work —
+    but the work is trivial (our Node solver does it in ms), so the PoW raises
+    attacker cost ~2^(4·difficulty) hashes, nothing more.
+  - The verdict token is **HMAC-signed server-side** — payload can't be forged,
+    but any unauthenticated client can obtain one for a fake sitekey.
+
 #### Deep-dive 2: the token / HMAC / verdict surface (2026-12-02, addendum)
 
 **Signed token anatomy** — every `v1/challenge` response returns
@@ -145,37 +177,52 @@ sitekeys. Consequences:
   for unknown sitekeys; the only genuine gate is the *valid sitekey*, which we
   could not obtain (per-account, account-gated).
 - `scripts/cg-proxy-score.sh` reproduces the test with any proxy (creds passed
-  via curl args, none embedded).- `api.clickguard.ai/v1/api.js` (120 KB, obfuscator.io) → **`/v1/pow.wasm`**
-  (1.7 KB real WASM PoW module, fetchable) + `/v1/widget` renderer
-  (banner UI), full fingerprint set (canvas/webgl/hwConc/deviceMemory/webdriver/
-  touch/screen/lang/platform/tz). String table (693 entries) + decoder extracted
-  and the whole bundle deobfuscated (`results/clickguard/cg-api-deobfuscated.js`).
-- **PoW algorithm (recovered from `wasm2wat` disassembly + live verification):**
-  `solve(seedLen, difficulty) -> nonce` where `difficulty` is in **bytes-ish
-  units** — `n = difficulty >> 1` digest bytes must be zero, plus if odd, the
-  next nibble (`digest[n] & 0xF0`) must be zero. It hashes `"seed:nonce"` with
-  **standard SHA-256** (K-table at offset 1024, digest written at 640). The JS
-  wrapper then hex-encodes the `"seed:nonce"` string from memory as the `hash`.
-  Verified: wasm `solve` == Node `crypto.sha256` model on 4 cases
-  (`ab`/2→19, `xyz`/4→1491, `hello`/4→39366, `a`/1→0). Cost ≈ 2^(4·difficulty)
-  hashes; difficulty 4 ≈ 2^16 hashes ≈ 17 ms in Node.
-  (Early "nonce 80 / 55688" numbers were artifacts — `mem.fill(0)` had wiped the
-  SHA-256 K-constants; a fresh instance gives the clean numbers above.)
-- **Challenge flow** (`_0x4281bb`): `POST /v1/challenge` with the fingerprint
-  body → response `{action, seed?, difficulty?, token}`; if `action==="pow"`
-  solve locally and re-POST `{pow:{nonce,hash}}` (≤3 retries); `block` = blocked.
-- **Mint verdict (proven live):**
-  - **The sitekey is NOT validated** — a fake `cg_demo_fake_key_0001` on a
-    control page got `200` + a **signed HMAC token**
-    `{"t":…,"r":…,"s":<session>,"score":0.86,"verdict":"confirmed_bot"}` with
-    `action:"allow"`. Tokens are freely mintable for any sitekey string.
-  - **The PoW itself is not forgeable** — the server re-verifies: submitting any
-    parseable `pow:{nonce,hash}` with a non-empty hash that fails → `action:"block"`;
-    empty/malformed `pow` → same as no pow (allowed). A bot can't skip the work —
-    but the work is trivial (our Node solver does it in ms), so the PoW raises
-    attacker cost ~2^(4·difficulty) hashes, nothing more.
-  - The verdict token is **HMAC-signed server-side** — payload can't be forged,
-    but any unauthenticated client can obtain one for a fake sitekey.
+  via curl args, none embedded).
+
+#### Deep-dive 4: the sitekey hunt — real production key found (2026-12-02)
+
+**Goal:** find a *validated* ClickGUARD sitekey (the one thing that lights up
+the real scoring model; `session-init`/`email-check` 404 every fake key).
+
+**Path to the key (all public):**
+1. ClickGUARD's case studies (`/success-stories`, CMS-rendered) → 6 named
+   merchants: Flexopus, HIP Creative, Compost Guy, CLICKPlacement, Battle Plan
+   Marketing, Senior Care Clicks.
+2. Merchant sweeps → Compost Guy + Flexopus use the **legacy pulse tracker**
+   (`pulse.clickguard.com/s/<acid>/<ast>`) — real but different product.
+3. ClickGUARD's own site embeds the **widget** (`api.clickguard.ai/v1/api.js`
+   + `data-sitekey`) but *commented out* on every page (free-demo, calculator,
+   contact, staging webflow) with `data-sitekey="0x49969fc35be2afaff662c40b"` —
+   a placeholder (literally `"0x" + Webflow collection ID`; `session-init` 404s
+   it, so never registered).
+4. The **app bundle** (`app.clickguard.com/static/js/main.46fad382.js`, 8.5 MB)
+   reveals the real tracker bootstrap:
+   ```js
+   script.src = "https://collect.oraami.com/oraami-tracker.js"
+   script.dataset.siteKey = "oraami_61222492b6cae89d1cff83197a8e56f6fd361fbaf9f5e353"
+   ```
+   → ClickGUARD's advanced-tracking product is **Oraami**
+   (`collect.oraami.com`, `app.oraami.com`).
+
+**The validated key + origin binding (proven live):**
+```
+siteKey = oraami_61222492b6cae89d1cff83197a8e56f6fd361fbaf9f5e353
+GET collect.oraami.com/v1/site-config?siteKey=<key>
+  Origin: https://app.clickguard.com  -> 200 {identificationVersion:1, policy:{...}}
+  Origin: app.oraami.com / clickguard.com / null / evil.com -> 403 {"error":"origin_rejected"}
+```
+- The sitekey is **registered and bound to the app.clickguard.com origin** —
+  this is ClickGUARD's real production key on the Oraami collector, properly
+  origin-gated (unlike `api.clickguard.ai/v1/challenge` which accepts any key).
+- `POST collect.oraami.com/v1/collect` exists (400 `invalid_collection` — the
+  payload is the AES-encrypted `oraami.protection.capture.v1` envelope from
+  the tracker; the format is checked before the sitekey).
+
+**Net:** a real, registered ClickGUARD sitekey now in hand, with its platform
+(Oraami) and endpoint surface mapped. The `api.clickguard.ai` widget challenge
+remains the *loose* endpoint (any sitekey → token), while Oraami + session-init
++ email-check are the strict ones. The static `0.86 confirmed_bot` verdict
+holds from our IP even with the real key — scoring still resolves server-side.
 
 ### Lunio — sealed by design (account-gated)
 - "Cookieless + encrypted click data" → script URL minted per account, data
@@ -240,4 +287,6 @@ sitekeys. Consequences:
 - `results/adscore/` (98KB c.adsco bundle + control-page sweep)
 - `results/clickguard/` (pow.wasm + wasm2wat disassembly, 31KB captured signals
   body, deobfuscated api.js, widget HTML)
+- `results/clickguard/oraami/` (670 KB Oraami tracker — the real ClickGUARD
+  advanced-tracking sensor; `cg-api-deobf-final.js` + rotated string table)
 - Lunio: recon-only this round (account/deployment-gated).
