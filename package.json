@@ -1,0 +1,8 @@
+{
+  "name": "dfp-redteam-clickfraud",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ad-click-fraud series: Anura (response-ID verdict), TrafficGuard (plaintext validate/event + bundled FingerprintJS), ClickCease (302 click hop), Spider AF (tracker + SiteScan) — red-team + keep/chuck/harden learnings (2026-12-01)",
+  "scripts": {},
+  "dependencies": { "playwright": "^1.64.0" }
+}

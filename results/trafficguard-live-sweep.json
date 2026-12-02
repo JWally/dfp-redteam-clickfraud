@@ -1,0 +1,437 @@
+{
+  "target": "https://www.thedividendmachine.com/digital-newsletters",
+  "cap": {
+    "xhr": [
+      {
+        "ts": 1796176822005,
+        "url": "https://api.trafficguard.ai/tg-g-026527-001/api/v4/client-side/validate/event",
+        "body": "pgid=tg-g-026527-001&sid=737fbc43-59c7-4009-bc7d-7c6b61c8337e&ua=Mozilla%2F5.0%20(X11%3B%20Linux%20x86_64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F131.0.0.0%20Safari%2F537.36&hr=&pd=%7B'name'%3A'javascript_tag'%2C'version'%3A'2.14.3'%7D&psi=baa01e68-af6b-4f5f-9802-495a6ac974d1&fpj=true&pvc=1&e=pageview&et=2026-12-02T02:00:22.005Z&etu=2026-12-01T20:00:22-06:00&ep=%7B%7D&bua=Mozilla%2F5.0%20(X11%3B%20Linux%20x86_64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F131.0.0.0%20Safari%2F537.36&buad=%7B%22architecture%22%3A%22x86%22%2C%22bitness%22%3A%2264%22%2C%22brands%22%3A%5B%7B%22brand%22%3A%22HeadlessChrome%22%2C%22version%22%3A%22159%22%7D%2C%7B%22brand%22%3A%22Not%2FA)Brand%22%2C%22version%22%3A%228%22%7D%2C%7B%22brand%22%3A%22Chromium%22%2C%22version%22%3A%22159%22%7D%5D%2C%22fullVersionList%22%3A%5B%7B%22brand%22%3A%22HeadlessChrome%22%2C%22version%22%3A%22159.0.8154.6%22%7D%2C%7B%22brand%22%3A%22Not%2FA)Brand%22%2C%22version%22%3A%228.0.0.0%22%7D%2C%7B%22brand%22%3A%22Chromium%22%2C%22version%22%3A%22159.0.8154.6%22%7D%5D%2C%22mobile%22%3Afalse%2C%22model%22%3A%22%22%2C%22platform%22%3A%22Linux%22%2C%22platformVersion%22%3A%22%22%7D&bw=true&bl=en-US&bcd=24&bdm=32&bpr=1&bhc=12&bsr=900%2C1440&bto=360&bt=America%2FChicago&bss=true&bls=true&bid=true&bod=false&bcc=not%20available&bnp=Linux%20x86_64&bdnt=not%20available&babk=false&bts=0%2C%20false%2C%20false&bf=faca60fb498324f1e191d27bbe60c1ce&s=(direct)&c=&p=&crt=&c2=&k=&sei=&t=&ti=&usid=&s3=&a=&csid=&pidi=&s2=&a2=&a4=&a3=&g=&wh=www.thedividendmachine.com&wp=%2Fdigital-newsletters&wt=The%20Dividend%20Machine%20-%20The%20Dividend%20Machine&wu=https%3A%2F%2Fwww.thedividendmachine.com%2Fdigital-newsletters&bipe=true&bih=true&sis=&pci=&event_revenue_usd=&isc=&gid=&csi=javascript_tag&gc=&msclkid=&tgclid=&tgpid=&tgsid=&fbclid=&irclid=&dcclid=&gclsrc=&gbraid=&wbraid=&gac=&sipa=eyJpZCI6ImpzIiwic2MiOiJnZW5lcmF0ZWQifQ==&sila=o&if=false&pc=421dc5f0-7585-43b6-9e8b-6d9707267fde&lksd=eyJzIjoiNzM3ZmJjNDMtNTljNy00MDA5LWJjN2QtN2M2YjYxYzgzMzdlIiwic3QiOjE3OTYxNzY4MjE5ODUsInNvZCI6IihkaXJlY3QpIiwic29kdCI6MTc5NjE3NjgyMTk4NSwic29kcyI6Im8iLCJzb2RzdCI6MTc5NjE3NjgyMTk4NX0=&cd=eyJfZ2EiOiJHQTEuMS4xOTAwMDQwOTkuMTc5NjE3NjgyMiIsIl9nYV82OFNZR1owR1A0IjoiR1MyLjEuczE3OTYxNzY4MjEkbzEkZzEkdDE3OTYxNzY4MjEkajYwJGwwJGgxNzU3MDE0OTMxIn0=&cpr=true&ciid=2aeb497b-3bd8-46dd-ba1d-7574ac48e624&fuid=&fbpxid=&tid=&lpd=eyJsYW5kaW5nX3BhZ2VfdXJsIjoiaHR0cHM6Ly93d3cudGhlZGl2aWRlbmRtYWNoaW5lLmNvbSUyRmRpZ2l0YWwtbmV3c2xldHRlcnMiLCJsYW5kaW5nX3BhZ2VfdGl0bGUiOiJUaGUlMjBEaXZpZGVuZCUyME1hY2hpbmUlMjAtJTIwVGhlJTIwRGl2aWRlbmQlMjBNYWNoaW5lIiwibGFuZGluZ19wYWdlX3JlZmVycmVyIjoiIn0=&stpes=false&udo=e30=&cli=false&tgpidfu="
+      }
+    ],
+    "fetch": [
+      {
+        "ts": 1796176822594,
+        "url": "https://api.trafficguard.ai/tg-g-026527-001/api/v4/client-side/validate/event",
+        "m": "POST",
+        "body": null
+      },
+      {
+        "ts": 1796176825007,
+        "url": "https://api.trafficguard.ai/tg-g-026527-001/api/v4/client-side/validate/event",
+        "m": "POST",
+        "body": null
+      }
+    ],
+    "json": [
+      {
+        "ts": 1796176820995,
+        "keys": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "9"
+        ],
+        "full": "{\"0\":\"US\",\"1\":\"US-VA\",\"2\":false,\"3\":\"\",\"4\":\"\",\"5\":true,\"6\":false,\"9\":false}"
+      },
+      {
+        "ts": 1796176821609,
+        "keys": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "9"
+        ],
+        "full": "{\"0\":\"US\",\"1\":\"US-VA\",\"2\":false,\"3\":\"\",\"4\":\"\",\"5\":true,\"6\":false,\"9\":false}"
+      },
+      {
+        "ts": 1796176821813,
+        "keys": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "9"
+        ],
+        "full": "{\"0\":\"US\",\"1\":\"US-VA\",\"2\":false,\"3\":\"\",\"4\":\"\",\"5\":true,\"6\":false,\"9\":false}"
+      },
+      {
+        "ts": 1796176822002,
+        "keys": [
+          "architecture",
+          "bitness",
+          "brands",
+          "fullVersionList",
+          "mobile",
+          "model",
+          "platform",
+          "platformVersion"
+        ],
+        "full": "{\"architecture\":\"x86\",\"bitness\":\"64\",\"brands\":[{\"brand\":\"HeadlessChrome\",\"version\":\"159\"},{\"brand\":\"Not/A)Brand\",\"version\":\"8\"},{\"brand\":\"Chromium\",\"version\":\"159\"}],\"fullVersionList\":[{\"brand\":\"HeadlessChrome\",\"version\":\"159.0.8154.6\"},{\"brand\":\"Not/A)Brand\",\"version\":\"8.0.0.0\"},{\"brand\":\"Chromium\",\"version\":\"159.0.8154.6\"}],\"mobile\":false,\"model\":\"\",\"platform\":\"Linux\",\"platformVersion\":\"\"}"
+      },
+      {
+        "ts": 1796176822002,
+        "keys": [
+          "architecture",
+          "bitness",
+          "brands",
+          "fullVersionList",
+          "mobile",
+          "model",
+          "platform",
+          "platformVersion"
+        ],
+        "full": "{\"architecture\":\"x86\",\"bitness\":\"64\",\"brands\":[{\"brand\":\"HeadlessChrome\",\"version\":\"159\"},{\"brand\":\"Not/A)Brand\",\"version\":\"8\"},{\"brand\":\"Chromium\",\"version\":\"159\"}],\"fullVersionList\":[{\"brand\":\"HeadlessChrome\",\"version\":\"159.0.8154.6\"},{\"brand\":\"Not/A)Brand\",\"version\":\"8.0.0.0\"},{\"brand\":\"Chromium\",\"version\":\"159.0.8154.6\"}],\"mobile\":false,\"model\":\"\",\"platform\":\"Linux\",\"platformVersion\":\"\"}"
+      },
+      {
+        "ts": 1796176822661,
+        "keys": [
+          "event",
+          "event_id",
+          "message_id",
+          "is_onsite",
+          "timestamp",
+          "context",
+          "_inspection",
+          "properties",
+          "partner",
+          "signal_diagnostic_labels",
+          "trigger_event"
+        ],
+        "full": "{\"event\":\"EnrichIpv6\",\"event_id\":\"\",\"message_id\":\"messageId-1796176822659-9195288567372-D6LIBURC77UE81ODIOCG#source=2\",\"is_onsite\":false,\"timestamp\":\"2026-12-02T02:00:22.659Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{\"anonymous_id\":\"01M8T7PGBV0PT5W4GCA4VZQZ1V_.tt.1.1796176822652\"},\"pixel\":{\"code\":\"D6LIBURC77UE81ODIOCG\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"referrer\":\"\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3-D6LIBURC77UE81ODIOCG\",\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0::218f6c80-edf4-11f1-8c68-e8ebd383c61e-D6LIBURC77UE81ODIOCG\",\"variation_id\":\"default\",\"csid\":\"1796176822656::4KLgdtiLNaJfm2HkOPF5\",\"page_csid\":\"1796176822656::YNLbXy35SvQd8ccfD5EV\",\"csct\":1,\"css\":1,\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"},\"_inspection\":{\"ppf\":[{\"id\":7,\"d\":17700,\"f\":[{\"id\":19,\"d\":100},{\"id\":1,\"d\":500},{\"id\":19,\"d\":0},{\"id\":2,\"d\":6400},{\"id\":18,\"d\":0},{\"id\":15,\"d\":200},{\"id\":6,\"d\":2300},{\"id\":8,\"d\":0},{\"id\":9,\"d\":0},{\"id\":11,\"d\":200},{\"id\":4,\"d\":5000},{\"id\":22,\"d\":1700},{\"id\":3,\"d\":7100},{\"id\":19,\"d\":0},{\"id\":16,\"d\":100},{\"id\":17,\"d\":1000}]}],\"vids\":\"76936274,77502531\",\"inter_id\":\"1.-3038.0::0.0.0.0::0.0.0\"},\"properties\":{},\"partner\":\"GoogleTagManagerClient\",\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"trigger_event\":\"Pageview\"}"
+      },
+      {
+        "ts": 1796176822662,
+        "keys": [
+          "event",
+          "event_id",
+          "message_id",
+          "is_onsite",
+          "timestamp",
+          "context",
+          "_inspection",
+          "properties",
+          "partner",
+          "signal_diagnostic_labels",
+          "trigger_event"
+        ],
+        "full": "{\"event\":\"EnrichIpv6\",\"event_id\":\"\",\"message_id\":\"messageId-1796176822659-9195288567372-D6LIBURC77UE81ODIOCG#source=2\",\"is_onsite\":false,\"timestamp\":\"2026-12-02T02:00:22.659Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{\"anonymous_id\":\"01M8T7PGBV0PT5W4GCA4VZQZ1V_.tt.1.1796176822652\"},\"pixel\":{\"code\":\"D6LIBURC77UE81ODIOCG\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"referrer\":\"\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3-D6LIBURC77UE81ODIOCG\",\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0::218f6c80-edf4-11f1-8c68-e8ebd383c61e-D6LIBURC77UE81ODIOCG\",\"variation_id\":\"default\",\"csid\":\"1796176822656::4KLgdtiLNaJfm2HkOPF5\",\"page_csid\":\"1796176822656::YNLbXy35SvQd8ccfD5EV\",\"csct\":1,\"css\":1,\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"},\"_inspection\":{\"ppf\":[{\"id\":7,\"d\":17700,\"f\":[{\"id\":19,\"d\":100},{\"id\":1,\"d\":500},{\"id\":19,\"d\":0},{\"id\":2,\"d\":6400},{\"id\":18,\"d\":0},{\"id\":15,\"d\":200},{\"id\":6,\"d\":2300},{\"id\":8,\"d\":0},{\"id\":9,\"d\":0},{\"id\":11,\"d\":200},{\"id\":4,\"d\":5000},{\"id\":22,\"d\":1700},{\"id\":3,\"d\":7100},{\"id\":19,\"d\":0},{\"id\":16,\"d\":100},{\"id\":17,\"d\":1000}]}],\"vids\":\"76936274,77502531\",\"inter_id\":\"1.-3038.0::0.0.0.0::0.0.0\"},\"properties\":{},\"partner\":\"GoogleTagManagerClient\",\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"trigger_event\":\"Pageview\"}"
+      },
+      {
+        "ts": 1796176822664,
+        "keys": [
+          "event",
+          "event_id",
+          "message_id",
+          "is_onsite",
+          "timestamp",
+          "context",
+          "_inspection",
+          "properties",
+          "partner",
+          "signal_diagnostic_labels"
+        ],
+        "full": "{\"event\":\"LandingPageView\",\"event_id\":\"\",\"message_id\":\"messageId-1796176822663-7960838283359-D6LIBURC77UE81ODIOCG\",\"is_onsite\":false,\"timestamp\":\"2026-12-02T02:00:22.663Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{\"anonymous_id\":\"01M8T7PGBV0PT5W4GCA4VZQZ1V_.tt.1.1796176822652\"},\"pixel\":{\"code\":\"D6LIBURC77UE81ODIOCG\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"referrer\":\"\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3-D6LIBURC77UE81ODIOCG\",\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0::218f6c80-edf4-11f1-8c68-e8ebd383c61e-D6LIBURC77UE81ODIOCG\",\"variation_id\":\"default\",\"csid\":\"1796176822656::4KLgdtiLNaJfm2HkOPF5\",\"page_csid\":\"1796176822656::YNLbXy35SvQd8ccfD5EV\",\"csct\":1,\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"},\"_inspection\":{\"trigger_source\":\"pixel_self\",\"ppf\":[],\"vids\":\"76936274,77502531\",\"inter_id\":\"1.-3038.0::0.0.0.0::0.0.0\"},\"properties\":{},\"partner\":\"GoogleTagManagerClient\",\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}}}"
+      },
+      {
+        "ts": 1796176822665,
+        "keys": [
+          "event",
+          "event_id",
+          "message_id",
+          "is_onsite",
+          "timestamp",
+          "context",
+          "_inspection",
+          "properties",
+          "partner",
+          "signal_diagnostic_labels"
+        ],
+        "full": "{\"event\":\"LandingPageView\",\"event_id\":\"\",\"message_id\":\"messageId-1796176822663-7960838283359-D6LIBURC77UE81ODIOCG\",\"is_onsite\":false,\"timestamp\":\"2026-12-02T02:00:22.663Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{\"anonymous_id\":\"01M8T7PGBV0PT5W4GCA4VZQZ1V_.tt.1.1796176822652\"},\"pixel\":{\"code\":\"D6LIBURC77UE81ODIOCG\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"referrer\":\"\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3-D6LIBURC77UE81ODIOCG\",\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0::218f6c80-edf4-11f1-8c68-e8ebd383c61e-D6LIBURC77UE81ODIOCG\",\"variation_id\":\"default\",\"csid\":\"1796176822656::4KLgdtiLNaJfm2HkOPF5\",\"page_csid\":\"1796176822656::YNLbXy35SvQd8ccfD5EV\",\"csct\":1,\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"},\"_inspection\":{\"trigger_source\":\"pixel_self\",\"ppf\":[],\"vids\":\"76936274,77502531\",\"inter_id\":\"1.-3038.0::0.0.0.0::0.0.0\"},\"properties\":{},\"partner\":\"GoogleTagManagerClient\",\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}}}"
+      },
+      {
+        "ts": 1796176822665,
+        "keys": [
+          "event",
+          "event_id",
+          "message_id",
+          "is_onsite",
+          "timestamp",
+          "context",
+          "_inspection",
+          "properties",
+          "partner",
+          "signal_diagnostic_labels"
+        ],
+        "full": "{\"event\":\"Pageview\",\"event_id\":\"\",\"message_id\":\"messageId-1796176822659-9195288567372-D6LIBURC77UE81ODIOCG\",\"is_onsite\":false,\"timestamp\":\"2026-12-02T02:00:22.659Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{\"anonymous_id\":\"01M8T7PGBV0PT5W4GCA4VZQZ1V_.tt.1.1796176822652\"},\"pixel\":{\"code\":\"D6LIBURC77UE81ODIOCG\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"referrer\":\"\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3-D6LIBURC77UE81ODIOCG\",\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0::218f6c80-edf4-11f1-8c68-e8ebd383c61e-D6LIBURC77UE81ODIOCG\",\"variation_id\":\"default\",\"csid\":\"1796176822656::4KLgdtiLNaJfm2HkOPF5\",\"page_csid\":\"1796176822656::YNLbXy35SvQd8ccfD5EV\",\"csct\":1,\"css\":1,\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"},\"_inspection\":{\"ppf\":[{\"id\":7,\"d\":17700,\"f\":[{\"id\":19,\"d\":100},{\"id\":1,\"d\":500},{\"id\":19,\"d\":0},{\"id\":2,\"d\":6400},{\"id\":18,\"d\":0},{\"id\":15,\"d\":200},{\"id\":6,\"d\":2300},{\"id\":8,\"d\":0},{\"id\":9,\"d\":0},{\"id\":11,\"d\":200},{\"id\":4,\"d\":5000},{\"id\":22,\"d\":1700},{\"id\":3,\"d\":7100},{\"id\":19,\"d\":0},{\"id\":16,\"d\":100},{\"id\":17,\"d\":1000}]}],\"vids\":\"76936274,77502531\",\"inter_id\":\"1.-3038.0::0.0.0.0::0.0.0\"},\"properties\":{},\"partner\":\"GoogleTagManagerClient\",\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}}}"
+      },
+      {
+        "ts": 1796176822666,
+        "keys": [
+          "event",
+          "event_id",
+          "message_id",
+          "is_onsite",
+          "timestamp",
+          "context",
+          "_inspection",
+          "properties",
+          "partner",
+          "signal_diagnostic_labels"
+        ],
+        "full": "{\"event\":\"Pageview\",\"event_id\":\"\",\"message_id\":\"messageId-1796176822659-9195288567372-D6LIBURC77UE81ODIOCG\",\"is_onsite\":false,\"timestamp\":\"2026-12-02T02:00:22.659Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{\"anonymous_id\":\"01M8T7PGBV0PT5W4GCA4VZQZ1V_.tt.1.1796176822652\"},\"pixel\":{\"code\":\"D6LIBURC77UE81ODIOCG\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"referrer\":\"\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3-D6LIBURC77UE81ODIOCG\",\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0::218f6c80-edf4-11f1-8c68-e8ebd383c61e-D6LIBURC77UE81ODIOCG\",\"variation_id\":\"default\",\"csid\":\"1796176822656::4KLgdtiLNaJfm2HkOPF5\",\"page_csid\":\"1796176822656::YNLbXy35SvQd8ccfD5EV\",\"csct\":1,\"css\":1,\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"},\"_inspection\":{\"ppf\":[{\"id\":7,\"d\":17700,\"f\":[{\"id\":19,\"d\":100},{\"id\":1,\"d\":500},{\"id\":19,\"d\":0},{\"id\":2,\"d\":6400},{\"id\":18,\"d\":0},{\"id\":15,\"d\":200},{\"id\":6,\"d\":2300},{\"id\":8,\"d\":0},{\"id\":9,\"d\":0},{\"id\":11,\"d\":200},{\"id\":4,\"d\":5000},{\"id\":22,\"d\":1700},{\"id\":3,\"d\":7100},{\"id\":19,\"d\":0},{\"id\":16,\"d\":100},{\"id\":17,\"d\":1000}]}],\"vids\":\"76936274,77502531\",\"inter_id\":\"1.-3038.0::0.0.0.0::0.0.0\"},\"properties\":{},\"partner\":\"GoogleTagManagerClient\",\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}}}"
+      },
+      {
+        "ts": 1796176822871,
+        "keys": [
+          "event_id",
+          "message_id",
+          "is_onsite",
+          "timestamp",
+          "context",
+          "_inspection",
+          "properties",
+          "partner",
+          "signal_diagnostic_labels",
+          "action",
+          "auto_collected_properties"
+        ],
+        "full": "{\"event_id\":\"\",\"message_id\":\"messageId-1796176822871-3245759377078\",\"is_onsite\":false,\"timestamp\":\"2026-12-02T02:00:22.871Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{\"anonymous_id\":\"01M8T7PGBV0PT5W4GCA4VZQZ1V_.tt.1.1796176822652\"},\"pixel\":{\"code\":\"D6LIBURC77UE81ODIOCG\",\"runtime\":\"1\",\"codes\":\"D6LIBURC77UE81ODIOCG\"},\"page\":{\"url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"referrer\":\"\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3\",\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0::218f6c80-edf4-11f1-8c68-e8ebd383c61e\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[{\"csid\":\"1796176822656::4KLgdtiLNaJfm2HkOPF5\",\"page_csid\":\"1796176822656::YNLbXy35SvQd8ccfD5EV\",\"csct\":1,\"pixel_code\":\"D6LIBURC77UE81ODIOCG\"}]},\"_inspection\":{\"ppf\":[{\"id\":6,\"d\":7300,\"f\":[{\"id\":25,\"d\":0},{\"id\":25,\"d\":0}]}],\"vids\":\"76936274,77502531\",\"inter_id\":\"1.-3038.0::0.0.0.0::0.0.0\"},\"properties\":{},\"partner\":\"GoogleTagManagerClient\",\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Metadata\",\"auto_collected_properties\":{\"page_trigger\":\"PageView\",\"content_data\":{\"open_graph\":\"{}\",\"microdata\":\"[]\",\"json_ld\":\"[]\",\"meta\":\"{\\\"title\\\":\\\"The Dividend Machine - The Dividend Machine\\\",\\\"meta:description\\\":\\\"The Dividend Machine - Achieve Absolute Financial Security With The Powers of Dividends, NMX*Dividend Machine\\\",\\\"meta:keywords\\\":\\\"The Dividend Machine, TDM, Newsletter, Newsmax.com, Moneynews.com\\\"}\"}}}"
+      },
+      {
+        "ts": 1796176822871,
+        "keys": [
+          "event_id",
+          "message_id",
+          "is_onsite",
+          "timestamp",
+          "context",
+          "_inspection",
+          "properties",
+          "partner",
+          "signal_diagnostic_labels",
+          "action",
+          "auto_collected_properties"
+        ],
+        "full": "{\"event_id\":\"\",\"message_id\":\"messageId-1796176822871-3245759377078\",\"is_onsite\":false,\"timestamp\":\"2026-12-02T02:00:22.871Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{\"anonymous_id\":\"01M8T7PGBV0PT5W4GCA4VZQZ1V_.tt.1.1796176822652\"},\"pixel\":{\"code\":\"D6LIBURC77UE81ODIOCG\",\"runtime\":\"1\",\"codes\":\"D6LIBURC77UE81ODIOCG\"},\"page\":{\"url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"referrer\":\"\",\"load_progress\":\"1\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3\",\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0::218f6c80-edf4-11f1-8c68-e8ebd383c61e\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[{\"csid\":\"1796176822656::4KLgdtiLNaJfm2HkOPF5\",\"page_csid\":\"1796176822656::YNLbXy35SvQd8ccfD5EV\",\"csct\":1,\"pixel_code\":\"D6LIBURC77UE81ODIOCG\"}]},\"_inspection\":{\"ppf\":[{\"id\":6,\"d\":7300,\"f\":[{\"id\":25,\"d\":0},{\"id\":25,\"d\":0}]}],\"vids\":\"76936274,77502531\",\"inter_id\":\"1.-3038.0::0.0.0.0::0.0.0\"},\"properties\":{},\"partner\":\"GoogleTagManagerClient\",\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Metadata\",\"auto_collected_properties\":{\"page_trigger\":\"PageView\",\"content_data\":{\"open_graph\":\"{}\",\"microdata\":\"[]\",\"json_ld\":\"[]\",\"meta\":\"{\\\"title\\\":\\\"The Dividend Machine - The Dividend Machine\\\",\\\"meta:description\\\":\\\"The Dividend Machine - Achieve Absolute Financial Security With The Powers of Dividends, NMX*Dividend Machine\\\",\\\"meta:keywords\\\":\\\"The Dividend Machine, TDM, Newsletter, Newsmax.com, Moneynews.com\\\"}\"}}}"
+      },
+      {
+        "ts": 1796176823157,
+        "keys": [
+          "event_id",
+          "message_id",
+          "is_onsite",
+          "timestamp",
+          "context",
+          "_inspection",
+          "properties",
+          "partner",
+          "signal_diagnostic_labels",
+          "action",
+          "auto_collected_properties"
+        ],
+        "full": "{\"event_id\":\"\",\"message_id\":\"messageId-1796176823156-9573357753298\",\"is_onsite\":false,\"timestamp\":\"2026-12-02T02:00:23.156Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{\"anonymous_id\":\"01M8T7PGBV0PT5W4GCA4VZQZ1V_.tt.1.1796176822652\"},\"pixel\":{\"code\":\"D6LIBURC77UE81ODIOCG\",\"runtime\":\"1\",\"codes\":\"D6LIBURC77UE81ODIOCG\"},\"page\":{\"url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3\",\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0::218f6c80-edf4-11f1-8c68-e8ebd383c61e\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[{\"csid\":\"1796176822656::4KLgdtiLNaJfm2HkOPF5\",\"page_csid\":\"1796176822656::YNLbXy35SvQd8ccfD5EV\",\"csct\":1,\"pixel_code\":\"D6LIBURC77UE81ODIOCG\"}]},\"_inspection\":{\"ppf\":[{\"id\":10,\"d\":2200},{\"id\":12,\"d\":0}],\"vids\":\"76936274,77502531\",\"inter_id\":\"1.-3038.0::0.0.0.0::0.0.0\"},\"properties\":{},\"partner\":\"GoogleTagManagerClient\",\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Direct\",\"auto_collected_properties\":{\"page_trigger\":\"tts-lf-form_visible\"}}"
+      },
+      {
+        "ts": 1796176823157,
+        "keys": [
+          "event_id",
+          "message_id",
+          "is_onsite",
+          "timestamp",
+          "context",
+          "_inspection",
+          "properties",
+          "partner",
+          "signal_diagnostic_labels",
+          "action",
+          "auto_collected_properties"
+        ],
+        "full": "{\"event_id\":\"\",\"message_id\":\"messageId-1796176823156-9573357753298\",\"is_onsite\":false,\"timestamp\":\"2026-12-02T02:00:23.156Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{\"anonymous_id\":\"01M8T7PGBV0PT5W4GCA4VZQZ1V_.tt.1.1796176822652\"},\"pixel\":{\"code\":\"D6LIBURC77UE81ODIOCG\",\"runtime\":\"1\",\"codes\":\"D6LIBURC77UE81ODIOCG\"},\"page\":{\"url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3\",\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0::218f6c80-edf4-11f1-8c68-e8ebd383c61e\",\"variation_id\":\"default\",\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\",\"index\":0,\"sessions\":[{\"csid\":\"1796176822656::4KLgdtiLNaJfm2HkOPF5\",\"page_csid\":\"1796176822656::YNLbXy35SvQd8ccfD5EV\",\"csct\":1,\"pixel_code\":\"D6LIBURC77UE81ODIOCG\"}]},\"_inspection\":{\"ppf\":[{\"id\":10,\"d\":2200},{\"id\":12,\"d\":0}],\"vids\":\"76936274,77502531\",\"inter_id\":\"1.-3038.0::0.0.0.0::0.0.0\"},\"properties\":{},\"partner\":\"GoogleTagManagerClient\",\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}},\"action\":\"Direct\",\"auto_collected_properties\":{\"page_trigger\":\"tts-lf-form_visible\"}}"
+      },
+      {
+        "ts": 1796176823157,
+        "keys": [
+          "metric_name",
+          "pixel_code",
+          "platform",
+          "app_name",
+          "net_type",
+          "placement",
+          "lib",
+          "in_iframe",
+          "time_to_last_start",
+          "time_to_navigation_start",
+          "latency",
+          "page_url",
+          "att_status",
+          "pageview_id",
+          "session_id",
+          "variation_id",
+          "vids",
+          "load_id",
+          "ad_id",
+          "creative_id",
+          "user_agent",
+          "pixel_monitor_version",
+          "custom_name",
+          "custom_enum",
+          "partner",
+          "ext_json"
+        ],
+        "full": "{\"metric_name\":\"custom_info\",\"pixel_code\":\"D6LIBURC77UE81ODIOCG\",\"platform\":0,\"app_name\":\"external\",\"net_type\":\"4g\",\"placement\":\"non\",\"lib\":{\"lib_version\":\"2.2.1\",\"ttq_name\":\"ttq\"},\"in_iframe\":1,\"time_to_last_start\":2116,\"time_to_navigation_start\":3537,\"latency\":0,\"page_url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"att_status\":3,\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0\",\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3\",\"variation_id\":\"default\",\"vids\":\"76936274,77502531\",\"load_id\":\"218f6c80-edf4-11f1-8c68-e8ebd383c61e\",\"ad_id\":\"undefined\",\"creative_id\":\"undefined\",\"user_agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\",\"pixel_monitor_version\":\"v2\",\"custom_name\":\"form_funnel\",\"custom_enum\":\"form_visible\",\"partner\":\"GoogleTagManagerClient\",\"ext_json\":{\"performance\":[],\"pixel_list\":\"D6LIBURC77UE81ODIOCG\",\"pixel_api_conflict_flag\":false,\"message\":\"form_1|1.-3038.0::0.0.0.0::0.0.0|\"}}"
+      },
+      {
+        "ts": 1796176823157,
+        "keys": [
+          "metric_name",
+          "pixel_code",
+          "platform",
+          "app_name",
+          "net_type",
+          "placement",
+          "lib",
+          "in_iframe",
+          "time_to_last_start",
+          "time_to_navigation_start",
+          "latency",
+          "page_url",
+          "att_status",
+          "pageview_id",
+          "session_id",
+          "variation_id",
+          "vids",
+          "load_id",
+          "ad_id",
+          "creative_id",
+          "user_agent",
+          "pixel_monitor_version",
+          "custom_name",
+          "custom_enum",
+          "partner",
+          "ext_json"
+        ],
+        "full": "{\"metric_name\":\"custom_info\",\"pixel_code\":\"D6LIBURC77UE81ODIOCG\",\"platform\":0,\"app_name\":\"external\",\"net_type\":\"4g\",\"placement\":\"non\",\"lib\":{\"lib_version\":\"2.2.1\",\"ttq_name\":\"ttq\"},\"in_iframe\":1,\"time_to_last_start\":2116,\"time_to_navigation_start\":3537,\"latency\":0,\"page_url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"att_status\":3,\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0\",\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3\",\"variation_id\":\"default\",\"vids\":\"76936274,77502531\",\"load_id\":\"218f6c80-edf4-11f1-8c68-e8ebd383c61e\",\"ad_id\":\"undefined\",\"creative_id\":\"undefined\",\"user_agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\",\"pixel_monitor_version\":\"v2\",\"custom_name\":\"form_funnel\",\"custom_enum\":\"form_visible\",\"partner\":\"GoogleTagManagerClient\",\"ext_json\":{\"performance\":[],\"pixel_list\":\"D6LIBURC77UE81ODIOCG\",\"pixel_api_conflict_flag\":false,\"message\":\"form_1|1.-3038.0::0.0.0.0::0.0.0|\"}}"
+      },
+      {
+        "ts": 1796176824669,
+        "keys": [
+          "textNodesVisited",
+          "skippedByTag",
+          "skippedByPrecheck",
+          "skippedByLength",
+          "totalFound",
+          "stoppedEarly",
+          "collect_ms",
+          "processing_ms",
+          "total_ms",
+          "chunks"
+        ],
+        "full": "{\"textNodesVisited\":46,\"skippedByTag\":38,\"skippedByPrecheck\":34,\"skippedByLength\":12,\"totalFound\":0,\"stoppedEarly\":false,\"collect_ms\":1,\"processing_ms\":0.8,\"total_ms\":1.1,\"chunks\":1}"
+      },
+      {
+        "ts": 1796176825007,
+        "keys": [
+          "lpd",
+          "ps",
+          "pvc",
+          "sc",
+          "ec",
+          "pv",
+          "tim"
+        ],
+        "full": "{\"lpd\":\"{\\\"lpu\\\":\\\"https://www.thedividendmachine.com%2Fdigital-newsletters\\\",\\\"lpt\\\":\\\"The%20Dividend%20Machine%20-%20The%20Dividend%20Machine\\\",\\\"lpr\\\":\\\"\\\"}\",\"ps\":\"baa01e68-af6b-4f5f-9802-495a6ac974d1\",\"pvc\":\"1\",\"sc\":\"737fbc43-59c7-4009-bc7d-7c6b61c8337e:1796176822003\",\"ec\":\"1\",\"pv\":\"1\",\"tim\":\"737fbc43-59c7-4009-bc7d-7c6b61c8337e:1796176825007:0\"}"
+      },
+      {
+        "ts": 1796176825007,
+        "keys": [
+          "lpd",
+          "ps",
+          "pvc",
+          "sc",
+          "ec",
+          "pv",
+          "tim"
+        ],
+        "full": "{\"lpd\":\"{\\\"lpu\\\":\\\"https://www.thedividendmachine.com%2Fdigital-newsletters\\\",\\\"lpt\\\":\\\"The%20Dividend%20Machine%20-%20The%20Dividend%20Machine\\\",\\\"lpr\\\":\\\"\\\"}\",\"ps\":\"baa01e68-af6b-4f5f-9802-495a6ac974d1\",\"pvc\":\"1\",\"sc\":\"737fbc43-59c7-4009-bc7d-7c6b61c8337e:1796176822003\",\"ec\":\"2\",\"pv\":\"1\",\"tim\":\"737fbc43-59c7-4009-bc7d-7c6b61c8337e:1796176825007:0\"}"
+      },
+      {
+        "ts": 1796176825008,
+        "keys": [
+          "lpd",
+          "ps",
+          "pvc",
+          "sc",
+          "ec",
+          "pv",
+          "tim"
+        ],
+        "full": "{\"lpd\":\"{\\\"lpu\\\":\\\"https://www.thedividendmachine.com%2Fdigital-newsletters\\\",\\\"lpt\\\":\\\"The%20Dividend%20Machine%20-%20The%20Dividend%20Machine\\\",\\\"lpr\\\":\\\"\\\"}\",\"ps\":\"baa01e68-af6b-4f5f-9802-495a6ac974d1\",\"pvc\":\"1\",\"sc\":\"737fbc43-59c7-4009-bc7d-7c6b61c8337e:-1\",\"ec\":\"2\",\"pv\":\"1\",\"tim\":\"737fbc43-59c7-4009-bc7d-7c6b61c8337e:1796176825007:0\"}"
+      },
+      {
+        "ts": 1796176832667,
+        "keys": [
+          "event",
+          "event_id",
+          "message_id",
+          "is_onsite",
+          "timestamp",
+          "context",
+          "_inspection",
+          "properties",
+          "partner",
+          "signal_diagnostic_labels"
+        ],
+        "full": "{\"event\":\"EngagedSession\",\"event_id\":\"\",\"message_id\":\"messageId-1796176832667-3531410267504-D6LIBURC77UE81ODIOCG\",\"is_onsite\":false,\"timestamp\":\"2026-12-02T02:00:32.667Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{\"anonymous_id\":\"01M8T7PGBV0PT5W4GCA4VZQZ1V_.tt.1.1796176822652\"},\"pixel\":{\"code\":\"D6LIBURC77UE81ODIOCG\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3-D6LIBURC77UE81ODIOCG\",\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0::218f6c80-edf4-11f1-8c68-e8ebd383c61e-D6LIBURC77UE81ODIOCG\",\"variation_id\":\"default\",\"csid\":\"1796176822656::4KLgdtiLNaJfm2HkOPF5\",\"page_csid\":\"1796176822656::YNLbXy35SvQd8ccfD5EV\",\"csct\":1,\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"},\"_inspection\":{\"trigger_source\":\"pixel_self\",\"ppf\":[{\"id\":5,\"d\":0}],\"vids\":\"76936274,77502531\",\"inter_id\":\"1.-3038.0::0.0.0.0::0.0.0\"},\"properties\":{\"lpv_trigger_type\":\"duration_10s\"},\"partner\":\"GoogleTagManagerClient\",\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}}}"
+      },
+      {
+        "ts": 1796176832667,
+        "keys": [
+          "event",
+          "event_id",
+          "message_id",
+          "is_onsite",
+          "timestamp",
+          "context",
+          "_inspection",
+          "properties",
+          "partner",
+          "signal_diagnostic_labels"
+        ],
+        "full": "{\"event\":\"EngagedSession\",\"event_id\":\"\",\"message_id\":\"messageId-1796176832667-3531410267504-D6LIBURC77UE81ODIOCG\",\"is_onsite\":false,\"timestamp\":\"2026-12-02T02:00:32.667Z\",\"context\":{\"ad\":{\"sdk_env\":\"external\",\"jsb_status\":2},\"device\":{\"platform\":\"pc\"},\"user\":{\"anonymous_id\":\"01M8T7PGBV0PT5W4GCA4VZQZ1V_.tt.1.1796176822652\"},\"pixel\":{\"code\":\"D6LIBURC77UE81ODIOCG\",\"runtime\":\"1\"},\"page\":{\"url\":\"https://www.thedividendmachine.com/digital-newsletters\",\"referrer\":\"\",\"load_progress\":\"2\"},\"library\":{\"name\":\"pixel.js\",\"version\":\"2.2.1\"},\"session_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e::XCk3SoFnWkptuNn3rPo3-D6LIBURC77UE81ODIOCG\",\"pageview_id\":\"218fc960-edf4-11f1-8c68-e8ebd383c61e-AjALN.0.0::218f6c80-edf4-11f1-8c68-e8ebd383c61e-D6LIBURC77UE81ODIOCG\",\"variation_id\":\"default\",\"csid\":\"1796176822656::4KLgdtiLNaJfm2HkOPF5\",\"page_csid\":\"1796176822656::YNLbXy35SvQd8ccfD5EV\",\"csct\":1,\"userAgent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"},\"_inspection\":{\"trigger_source\":\"pixel_self\",\"ppf\":[{\"id\":5,\"d\":0}],\"vids\":\"76936274,77502531\",\"inter_id\":\"1.-3038.0::0.0.0.0::0.0.0\"},\"properties\":{\"lpv_trigger_type\":\"duration_10s\"},\"partner\":\"GoogleTagManagerClient\",\"signal_diagnostic_labels\":{\"raw_email\":{\"label\":\"missing\"},\"raw_auto_email\":{\"label\":\"missing\"},\"raw_phone\":{\"label\":\"missing\"},\"raw_auto_phone\":{\"label\":\"missing\"},\"hashed_email\":{\"label\":\"missing\"},\"hashed_phone\":{\"label\":\"missing\"},\"raw_eb_email\":{\"label\":\"missing\"},\"raw_eb_phone\":{\"label\":\"missing\"},\"hashed_eb_email\":{\"label\":\"missing\"},\"hashed_eb_phone\":{\"label\":\"missing\"}}}"
+      }
+    ]
+  },
+  "resp": [
+    {
+      "s": 200,
+      "u": "https://tgtag.io/tg.js?pid=tg-g-026527-001",
+      "body": "(()=>{var n={8433(n){var t={cdnEventSender:\"cdn_event_sender\",apiEventLimiter:\"api_event_limiter\",behaviourAPIEventSender:\"behaviour_api_event_sender\",behaviourCDNEventSender:\"behaviour_cdn_event_sender\"},e=[t.cdnEventSender,t.apiEventLimiter,t.behaviourAPIEventSender,t.behaviourCDNEventSender],r=String(\"api_event_limiter\");n.exports={features:t,availableFeatures:e,enabledFeatures:r}},515(n){n.exports={sourcesToLoad:[\"touchSupport\",\"userAgentData\",\"languages\",\"colorDepth\",\"deviceMemory\",\"devicePixelRatio\",\"hardwareConcurrency\",\"screenResolution\",\"timezoneOffset\",\"timezone\",\"sessionStorage\",\"localStorage\",\"indexedDB\",\"openDatabase\",\"cpuClass\",\"platform\",\"doNotTrack\",\"adblock\",\"webdriver\"],fbPageviewFingerprintTimeoutMs:1e3,fbPageviewMinDelayMs:1e3}},209(n){n.exports={moduleIntegration:\"javascript_tag\",moduleName:\"javascript_tag\",moduleVersion:\"2.14.3\",moduleFileName:\"tg.js\"}},5288(n){const t={long:525600,short:30},e={testCookie:{name:\"_tgt_\",duration:1},fullstory:{name:\"fs_uid\"},lksd:{name:\"_tglksd\",duration:t.long},persistentCookieIdentifier:{name:\"_tgpc\",duration:t.long},utmData:{name:\"_tguatd\",duration:t.short},session:{name:\"_tgsid\",duration:t.short},adNetworkIds:{name:\"_tgaid\",duration:t.short},identifiers:{name:\"_tgidts\",duration:t.short}};n.exports={expirationInMinutes:t,cookies:e,identifiersCookie:{sessionId:{cookiePropertyName:\"si\"},userId:{cookiePropertyName:\"ui\"},clientId:{cookiePropertyName:\"ci\"},sessionHash:{cookiePropertyName:\"sh\"},mobileDevice:{cookiePropertyName:\"md\"},gbraid:{paramName:\"gbraid\",cookiePropertyName:\"gb\"},wbraid:{paramName:\"wbraid\",cookiePropertyName:\"wb\"}},adNetworkIdsCookie:{gIdentifier:{paramName:\"gclid\",cookiePropertyName:\"gc\"},msIdentifier:{paramName:\"msclkid\",cookiePropertyName:\"ms\"},irIdentifier:{paramName:\"irclickid\",cookiePropertyName:\"ir\"},fbIdentifier:{paramName:\"fbclid\",cookiePropertyName:\"fb\"},dcIdentifier:{paramName:\"dclid\",cookiePropertyName:\"dc\"},tgSidIdentifier:{paramName:\"tgsid\",cookiePropertyName:\"tgs\"},tgIdentifier:{paramName:\"tgclid\",cookiePropertyName:\"tgc\"},fbcIdentifier:{paramName:\"_fbc\",cookiePropertyName:\"fbc\"}},i:{o:{paramName:\"utm_source\",cookiePropertyName:\"sc\"},u:{paramName:\"utm_medium\",cookiePropertyName:\"md\"},l:{paramName:\"utm_campaign\",cookiePropertyName:\"ca\"},v:{paramName:\"utm_content\",cookiePropertyName:\"co\"},h:{paramName:\"utm_term\",cookiePropertyName:\"ky\"},p:{paramName:\"gclsrc\",cookiePropertyName:\"gc\"}},k:{I:{paramName:\"tg_pid\",cookiePropertyName:\"ftp\"},_:{paramName:\"tg_cid\",cookiePropertyName:\"ftc\"},S:{paramName:\"tg_crid\",cookiePropertyName:\"ftcr\"},N:{paramName:\"tg_csid\",cookiePropertyName:\"ftcs\"},R:{paramName:\"tg_sid\",cookiePropertyName:\"fts\"},L:{paramName:\"tg_spid\",cookiePropertyName:\"ftsp\"},C:{paramName:\"tg_plid\",cookiePropertyName:\"ftpl\"}},sessionCookie:{pageviewCount:{cookiePropertyName:\"pvc\"},pageviewSessionId:{cookiePropertyName:\"ps\"},landingPageData:{cookiePropertyName:\"lpd\"},firstPageview:{cookiePropertyName:\"pv\"},eventCount:{cookiePropertyName:\"ec\"},fbClickEvent:{cookiePropertyName:\"fbi\"},fbClickKey:{cookiePropertyName:\"fbk\"},timing:{cookiePropertyName:\"tim\"},sessionCounter:{cookiePropertyName:\"sc\"}},V:{G:{name:\"_tgcaid\"}},P:{Z:{W:\"vd\"}},U:{F:{name:\"_tgbehavior\"},M:{name:\"_tgstats\"},j:{name:\"_tgevents\"},X:{name:\"_tggeneral\"}},J:{D:{W:\"mcs\"},T:{W:\"cwm\"},Y:{W:\"cot\"},O:{W:\"pui\"}},A:{H:{W:\"acs\"}},B:{K:{W:\"pes\"}},$:{q:{W:\"fpe\"},nn:{W:\"fps\"}}}},295(n){n.exports={trafficGuardCDNSiteEndpoint:\"https://ppx.tgtag.io/pxs/pixel.png\",trafficGuardApprovedEventNames:[\"lead\",\"install\",\"open\",\"registration\",\"purchase\",\"level\",\"tutorial\",\"addtocart\",\"checkout\",\"invite\",\"achievement\",\"pageview\",\"share\",\"search\",\"login\",\"viewcontent\",\"impression\",\"conversion\",\"timing\",\"click\",\"goal\",\"session_start\",\"ca\",\"outbound_click\",\"deposit\"],trafficGuardApprovedCustomEventHandlers:[\"ga\",\"gtm\",\"fa\"],trafficGuardGoalEvents:[\"goal\",\"conversion\",\"lead\",\"purchase\",\"registration\"],trafficGuardApiEndpoint:\"https://api.trafficguard.ai/[PID]/api/v4/client-side/validate/\",advertiserCookieList:"
+    },
+    {
+      "s": 200,
+      "u": "https://api.trafficguard.ai/tg-g-026527-001/api/v4/client-side/validate/event",
+      "body": "{\"status_code\":200,\"message\":\"success\",\"execution_time_ms\":207}"
+    },
+    {
+      "s": 200,
+      "u": "https://api.trafficguard.ai/tg-g-026527-001/api/v4/client-side/validate/event",
+      "body": "{\"status_code\":200,\"message\":\"success\",\"execution_time_ms\":36}"
+    },
+    {
+      "s": 200,
+      "u": "https://api.trafficguard.ai/tg-g-026527-001/api/v4/client-side/validate/event",
+      "body": "{\"status_code\":200,\"message\":\"success\",\"execution_time_ms\":29}"
+    }
+  ]
+}
