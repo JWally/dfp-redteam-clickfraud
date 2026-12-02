@@ -224,6 +224,51 @@ remains the *loose* endpoint (any sitekey → token), while Oraami + session-ini
 + email-check are the strict ones. The static `0.86 confirmed_bot` verdict
 holds from our IP even with the real key — scoring still resolves server-side.
 
+#### Deep-dive 5: the Oraami collect envelope (2026-12-02)
+
+**Target:** `POST collect.oraami.com/v1/collect` — the sealed ingestion path.
+
+**What the 670 KB tracker reveals (source analysis + live probes):**
+- **Transport + endpoints mapped:** boot flow is
+  `GET /v1/site-config?siteKey=` → first-party `GET app.clickguard.com/.well-known/oraami/session`
+  (returns `{sessionId, token, sequence, intervalMs}`) → then collection via the
+  session proxy / collector. All **origin-gated**: no `Origin: app.clickguard.com`
+  → 403 `origin_rejected` (proven on both site-config and collect).
+- **`_x()` is NOT encryption** — it's a deterministic **UUID v4**:
+  `sha256(parts.join("\n"))` with version/variant bits set, hex-formatted.
+  `gx = UUID("oraami.protection.subject.v1", …)`, `eo = "0aa1" + UUID("capture.v1", …)`.
+- **Collect envelope (from code):** `{siteKey, sessionId, batchId, events,
+  visitorContext:{accountId, visitorId, email, plan, …}, policyVersion, proof,
+  nonce, context, id}` — `proof` matches `/^[A-Za-z0-9_-]{43}$/` (base64url-ish,
+  32 bytes), `id = eo(...)`. Sessions cached under `localStorage["oraami:site-session:<sitekey>"]`.
+- **Public API:** `window.Oraami = {ready, sessionId, status, flush(), track(name,opts),
+  setContext(), resetIdentity(), stop(), discard()}` — exposed only when the
+  script tag is part of the page DOM with `data-*` attrs (document.currentScript).
+
+**Live verification:**
+- `site-config` with real key + app origin → **200** with the real policy
+  (`replayEnabled:true`, `networkIntelligenceEnabled:true`, …); any other origin
+  → 403.
+- `POST /v1/collect` → 400 `invalid_collection` for every malformed body tried
+  (empty, siteKey-only, events-only, full-ish shape) — **strict schema**; also
+  403 without the app origin. The `invalid_collection` is checked *before*
+  sitekey validity, and the full envelope needs the tracker's exact encoding
+  (session token + proof/nonce/id + encoded events), which we could not mint
+  without the real app session handshake resolving.
+- Tracker boot needs the real app context: `window.Oraami` never materialized on
+  spoofed/app-origin pages without the full `av()` bootstrap wiring
+  (data-* attrs parsed in-document + first-party session).
+
+**Honest verdict on the envelope:** **sealed.** Origin-gated + strict schema +
+session-token handshake + deterministic-UUID ids. Read = fully mapped (key,
+endpoints, envelope, API). Tamper/mint = not achievable with public info — this
+is the tightest gate in the whole ClickGUARD stack (and the opposite of the
+loose `api.clickguard.ai/v1/challenge` token mint). The one asymmetry worth
+carrying: the *widget* challenge path (PoW + tokens) is forgeable/mintable, but
+the *real* scoring/collect path (Oraami) is properly origin-gated and
+schema-validated — a good example of "gates on the public edge, secrets behind
+auth" done mostly right.
+
 ### Lunio — sealed by design (account-gated)
 - "Cookieless + encrypted click data" → script URL minted per account, data
   POST sealed, score API `403` without credentials. Honest boundary: no live
@@ -289,4 +334,6 @@ holds from our IP even with the real key — scoring still resolves server-side.
   body, deobfuscated api.js, widget HTML)
 - `results/clickguard/oraami/` (670 KB Oraami tracker — the real ClickGUARD
   advanced-tracking sensor; `cg-api-deobf-final.js` + rotated string table)
+- `scripts/oraami-sweep.mjs`/`oraami-flush*.mjs` (Oraami boot + collect capture;
+  run from the browser harness dir — creds via script tag attrs, none embedded)
 - Lunio: recon-only this round (account/deployment-gated).
