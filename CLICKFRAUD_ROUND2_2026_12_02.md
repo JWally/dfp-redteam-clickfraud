@@ -107,7 +107,45 @@ extract what to keep/chuck/harden (see `CLICKFRAUD_LEARNINGS_2026_12_01.md`).
 **Honest grade:** Read 🟢 / Tamper 🟢 (sitekey + full body forgeable; verdict
 and signature NOT) / Mint 🟡 (PoW un-forgeable — the strongest piece in the
 whole crew — but tokens freely mintable for arbitrary sitekeys, and the
-client-facing decision can't be influenced).- `api.clickguard.ai/v1/api.js` (120 KB, obfuscator.io) → **`/v1/pow.wasm`**
+client-facing decision can't be influenced).
+
+#### Deep-dive 3: proxy-IP score experiment — the verdict is a constant (2026-12-02)
+
+**Question:** does the exit IP change the score/verdict? (We were on an AWS
+datacenter IP — the hypothesis was that a residential/mobile exit might score
+more human.)
+
+**Setup:** full 31 KB captured signal body POSTed to `v1/challenge` through 5
+real proxy exits (Soax residential/mobile), plus direct AWS. Every request got
+a fresh session_id; UAs and signal bodies varied across runs.
+
+| Exit (verified via ipinfo) | ASN / ISP | Score | Verdict |
+|---|---:|---|---|
+| AWS datacenter (direct) | 14618 Amazon | 0.86 | confirmed_bot |
+| Soax residential — FI | 16086 DNA Oyj | 0.86 | confirmed_bot |
+| Soax residential — US Comcast (FL) | 7922 Comcast | 0.86 | confirmed_bot |
+| Soax residential — Dallas TX | 14593 Starlink (SpaceX) | 0.86 | confirmed_bot |
+| Soax mobile — US T-Mobile (VA) | 21928 T-Mobile | 0.86 | confirmed_bot |
+
+Also invariant under: iPhone UA + touch-history signals (via T-Mobile exit),
+mobile UA via Starlink exit, 11 sitekey shapes (`zzq<ts>`, `150999znvIfP`,
+`cg_12345`, `clickguard_sitekey_test`, …), and 4 signal sets.
+
+**Conclusion:** with an **unvalidated sitekey**, the score/verdict is a **fixed
+constant** — `0.86 confirmed_bot` — and *nothing* the client sends (IP, UA,
+signals, sitekey string) moves it. The real scoring model only engages for a
+*valid* sitekey (`session-init` is the validator: every fake key → 404
+`Unknown sitekey`). So the proxy experiment refines the earlier finding: the
+verdict isn't cleverly IP-anchored — it's simply a static default for unknown
+sitekeys. Consequences:
+- Token minting is real but always yields `confirmed_bot` — useless for
+  faking a human at a real merchant (their server-side verify would also see
+  the sitekey mismatch).
+- Client-side cost-gating (fingerprint + PoW + tokens) is bypassable end-to-end
+  for unknown sitekeys; the only genuine gate is the *valid sitekey*, which we
+  could not obtain (per-account, account-gated).
+- `scripts/cg-proxy-score.sh` reproduces the test with any proxy (creds passed
+  via curl args, none embedded).- `api.clickguard.ai/v1/api.js` (120 KB, obfuscator.io) → **`/v1/pow.wasm`**
   (1.7 KB real WASM PoW module, fetchable) + `/v1/widget` renderer
   (banner UI), full fingerprint set (canvas/webgl/hwConc/deviceMemory/webdriver/
   touch/screen/lang/platform/tz). String table (693 entries) + decoder extracted
@@ -195,7 +233,8 @@ client-facing decision can't be influenced).- `api.clickguard.ai/v1/api.js` (120
 - `scripts/adscore-sweep.mjs`
 - `scripts/cg-pow-solve.mjs` (standalone ClickGUARD PoW solver + verifier),
   `scripts/cg-challenge.mjs` (drives the v1/challenge flow end-to-end),
-  `scripts/cg-token.mjs` (token mint + HMAC forgery check)
+  `scripts/cg-token.mjs` (token mint + HMAC forgery check),
+  `scripts/cg-proxy-score.sh` (score vs proxy-exit experiment; creds via args)
 - `results/dv/` (sweep + tamper + 425KB measurements bundle)
 - `results/clickpatrol/` (sweep)
 - `results/adscore/` (98KB c.adsco bundle + control-page sweep)
