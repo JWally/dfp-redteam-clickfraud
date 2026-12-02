@@ -58,7 +58,56 @@ extract what to keep/chuck/harden (see `CLICKFRAUD_LEARNINGS_2026_12_01.md`).
   anti-tamper of the round.
 
 ### ClickGUARD — the sleeper (WASM proof-of-work, fully cracked)
-- `api.clickguard.ai/v1/api.js` (120 KB, obfuscator.io) → **`/v1/pow.wasm`**
+
+#### Deep-dive 2: the token / HMAC / verdict surface (2026-12-02, addendum)
+
+**Signed token anatomy** — every `v1/challenge` response returns
+`base64url(payload).base64url(sig32)`:
+```json
+{"t":<ms>,"r":"<11-char random>","s":"<session_id echo>","score":0.86,"verdict":"confirmed_bot"}
+```
+- 32-byte signature; **126 known-data HMAC/sha combos (sitekey, session, r, s,
+  b64, json bytes, common secrets) all fail** — it's keyed by an unknown
+  server secret. Token forgery with public data: **not possible**.
+- TTL constants from the bundle: `tokenTtlMs=5min`, `sessionTtlMs=30min`,
+  `challengeTtlSeconds=10min` — tokens are meant to be short-lived.
+
+**Verdict is server-side, not client-forgeable (proven live):**
+- Score/verdict `0.86 confirmed_bot` returned identically across: 4 UA strings
+  (iPhone / Googlebot / curl / Chrome), 4 signal sets (human-like mouse+keys,
+  bot-frenzy, minimal, base 31KB), same-session repeats, and `action` field
+  values (`classify/pow/verify/challenge/resolve/monitor/protect/block/allow`).
+- The entire client fingerprint is **decorative for the decision** — the score
+  is IP/network/server-derived. You can't flip the verdict by editing signals.
+
+**Sitekey validation asymmetry (the real hole):**
+- `POST /v1/challenge` + full body → **200 + signed token for ANY sitekey**
+  (`cg_demo_fake_key_0001`, `zzq<ts>`, …). Sitekey never checked on this path.
+- `POST /v1/session-init` → **404 `Unknown sitekey`** for the same keys
+  (and 10 brute-forced plausible shapes). This endpoint DOES validate.
+- Net: any unauthenticated client can mint **valid signed ClickGUARD tokens**
+  (with real verdicts) for any sitekey string. The merchant-side verify
+  (server-to-server, no public endpoint found on `app./pulse./api.`) is the
+  only remaining gate, and it's unreachable without an account.
+
+**PoW is genuinely not forgeable (proven live):**
+- Submit any parseable `pow:{nonce,hash}` with non-empty hash → `action:block`
+  (server re-verifies by re-hashing). Empty/malformed `pow` → treated as "no
+  pow claimed" (allowed on allow-actions). No skip, no forgery.
+- But it's a cost gate, not a detector: our Node solver reproduces the wasm
+  in ms, and the sitekey is unvalidated, so a bot just mints fresh tokens.
+
+**Other endpoints:**
+- `GET /v1/forms?sitekey=<any>` → `{"urls":[]}` (no cookie, no validation).
+- `GET /v1/widget` → static verification shell (postMessage-driven, passive).
+- `pulse.clickguard.com/sc` → conversion pixel that calls `window.CG.conversion()`.
+- No cookies set anywhere; `cg_data_*` cookie reader exists in the bundle but
+  the server never set one on any tested path.
+
+**Honest grade:** Read 🟢 / Tamper 🟢 (sitekey + full body forgeable; verdict
+and signature NOT) / Mint 🟡 (PoW un-forgeable — the strongest piece in the
+whole crew — but tokens freely mintable for arbitrary sitekeys, and the
+client-facing decision can't be influenced).- `api.clickguard.ai/v1/api.js` (120 KB, obfuscator.io) → **`/v1/pow.wasm`**
   (1.7 KB real WASM PoW module, fetchable) + `/v1/widget` renderer
   (banner UI), full fingerprint set (canvas/webgl/hwConc/deviceMemory/webdriver/
   touch/screen/lang/platform/tz). String table (693 entries) + decoder extracted
@@ -145,7 +194,8 @@ extract what to keep/chuck/harden (see `CLICKFRAUD_LEARNINGS_2026_12_01.md`).
 - `scripts/clickpatrol-sweep.mjs`, `clickpatrol-tamper.mjs`
 - `scripts/adscore-sweep.mjs`
 - `scripts/cg-pow-solve.mjs` (standalone ClickGUARD PoW solver + verifier),
-  `scripts/cg-challenge.mjs` (drives the v1/challenge flow end-to-end)
+  `scripts/cg-challenge.mjs` (drives the v1/challenge flow end-to-end),
+  `scripts/cg-token.mjs` (token mint + HMAC forgery check)
 - `results/dv/` (sweep + tamper + 425KB measurements bundle)
 - `results/clickpatrol/` (sweep)
 - `results/adscore/` (98KB c.adsco bundle + control-page sweep)
