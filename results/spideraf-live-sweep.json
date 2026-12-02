@@ -1,0 +1,40 @@
+{
+  "target": "https://www.e-sales.jp/eigyo-labo/excel-study-15115",
+  "sink": {
+    "reqs": [],
+    "resp": [
+      {
+        "s": 200,
+        "u": "https://sp-trk.com/t/cio6rr77?a=1796178732716&o=nsm233c288",
+        "body": "window.__spd=(window.__spd||{});window.__spd.a=['4597995099882782119',\"sp-trk.com\",1,'10080','cio6rr77',true];!function(){\"use strict\";function t(n){return t=\"function\"==typeof Symbol&&\"symbol\"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&\"function\"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?\"symbol\":typeof t},t(n)}var n=function(n,e){function r(t){return void 0===t||null==t||\"\"===t}function o(n){return Object.keys(n).filter(function(t){return!r(n[t])}).map(function(e){return e+\"=\"+(r(c=n[e])?\"\":!0===c?\"1\":!1===c?\"0\":(\"object\"===t(c)&&(c=o(c)),encodeURIComponent(c)));var c}).join(\"&\")}this.sendXhr=function(t,r,c){var a=o(r);\"[XHR][\".concat(t,\"] Sending data: \");var i=new XMLHttpRequest;i.open(\"GET\",\"\".concat(\"https\",\"://\").concat(e,\"/\").concat(t,\"/\").concat(n,\"?\").concat(a)),i.setRequestHeader(\"Content-type\",\"text/plain; charset=utf-8\"),i.onload=function(){if(\"function\"==typeof c)if(200==i.status){var t;try{t=JSON.parse(i.response)}catch(n){t={error:-1,ex:n,r:-1}}c(t)}else c({error:-2,code:i.status,r:-2})},i.onerror=function(){\"function\"==typeof c&&c({error:-3,r:-3})},i.send()}};var e=function(){return(new Date).getTime()};function r(t){var n,e=0;if(0===t.length)return e;for(n=0;n<t.length;n++)e=(e<<5)-e+t.charCodeAt(n),e|=0;return e}function o(t,n){return r(t.toDataURL())}function c(t){for(var n=\"#\",e=0;e<6;e++)n+=\"0123456789ABCDEF\"[Math.floor(16*t())];return n}function a(t,n,e,r){var o=n(.45*e,.55*e),a=n(.45*r,.55*r),i=n(20,30),u=o,s=a,h=n(50,100),f=t.createRadialGradient(o,a,i,u,s,h),l=c(n),p=c(n),v=c(n);return f&&(f.addColorStop(0,l),f.addColorStop(n(),p),f.addColorStop(1,v)),f}function i(t,n,e,r,o,c){var i=\"#000\";switch(n){case 4:t.font=Math.floor(e(30,50))+\"px Arrial\";var h=e(.01*r,.03*r),f=e(.25*o,.9*o),l=\"\"+e().toString(36).substring(2);u(t,i,c),t.strokeStyle=i,t.strokeText(l,h,f),s(t),t.fillStyle=a(t,e,r,o),t.fillText(l,h,f);break;case 1:h=e(.2*r,.8*r),f=e(.2*o,.8*o);var p=e(.25*r,.35*r),v=Math.PI*e(.01,.2),y=2*Math.PI*e(.8,.99);u(t,i,c),t.strokeStyle=i,t.fillStyle=i,t.beginPath(),t.arc(h,f,p,v,y),t.fill(),s(t),t.fillStyle=a(t,e,r,o),t.beginPath(),t.arc(h,f,p,v,y),t.fill(),t.stroke();break;case 2:var d=e(.05*r,.3*r),g=e(.05*o,.3*o),m=e(.6*r,.9*r),b=e(.3*o,.6*o),S=e(.1*r,.4*r),w=e(.6*o,.9*o),x=e(.7*r,.95*r),E=e(.7*o,.95*o);u(t,i,c),t.strokeStyle=i,t.fillStyle=i,t.beginPath(),t.moveTo(d,g),t.bezierCurveTo(m,b,S,w,x,E),t.fill(),s(t),t.fillStyle=a(t,e,r,o),t.beginPath(),t.moveTo(d,g),t.bezierCurveTo(m,b,S,w,x,E),t.fill(),t.stroke();break;case 3:d=e(.1*r,.3*r),g=e(.6*o,.9*o),x=e(.6*r,.9*r),E=e(.1*o,.3*o);var _=e()>=.5?1:-1,C=r/2+_*e(.2*r,.4*r),j=o/2+_*e(.2*o,.4*o);u(t,i,c),t.strokeStyle=i,t.fillStyle=i,t.beginPath(),t.moveTo(d,g),t.quadraticCurveTo(C,j,x,E),t.fill(),s(t),t.fillStyle=a(t,e,r,o),t.beginPath(),t.moveTo(d,g),t.quadraticCurveTo(C,j,x,E),t.fill(),t.stroke()}}function u(t,n,e){e?(t.shadowColor=n,t.shadowBlur=10,t.shadowOffsetX=0,t.shadowOffsetY=0):s(t)}function s(t){t.shadowColor=void 0,t.shadowBlur=0}Math.imul||(Math.imul=function(t,n){var e=(4194303&t)*(n|=0);return 4290772992/*!== 0*/&t&&(e+=(4290772992&t)*n|0),0|e});var h=function(t,n,e,c){var a,u=t.width,s=t.height,h=(a=e,function(t,n){var e=a+=1831565813;return e=Math.imul(e^e>>>15,1|e),(t=t||0)+(((e^=e+Math.imul(e^e>>>7,61|e))^e>>>14)>>>0)/4294967296*((n=n||1)-t)}),f=0,l=function(t){return t()>=.5?[1,2,3,4]:[1,3,2,4]}(h);!function(t,n){n.clearRect(0,0,t.width,t.height)}(t,n);for(var p=0;p<4;p++){i(n,l.shift(),h,u,s,c),f=r(\"\"+f+o(t))}return f};var f=function(t){try{var n=[];try{null.f()}catch(t){var e=String(t.message||\"\");/Cannot read propert/.test(e)?n.push(\"v\"):/null is not an object/.test(e)?n.push(\"j\"):/can't access propert|null has no properties/.test(e)?n.push(\"g\"):n.push(\"o\");var r=String(t.stack||\"\");/^\\w*Error/.test(r)?n.push(\"v\"):r.indexOf(\"@\")>=0?n.push(\"a\"):n.push(\"o\")}return n.push(t.Error&&\"function\"==typeof t.Error.captureStackTrace?\"v\":\"-\"),n.join(\"\")}catch(t){return\"e\"}},l=\"__sptrk\";function "
+      },
+      {
+        "s": 200,
+        "u": "https://sp-trk.com/u",
+        "body": "window.__spd.u='4597995099949890985'"
+      },
+      {
+        "s": 200,
+        "u": "https://sp-trk.com/i/cio6rr77?lc=https%3A%2F%2Fwww.e-sales.jp%2Feigyo-labo%2Fexcel-study-15115&hl=2&tp=0&if=0&au=w&ep=vvv&te=0&so=landscape-primary&bp=Linux%20x86_64&lg=en-US&sw=1440&sh=900&sl=0&st=0&",
+        "body": "{\"s\":1.0,\"r\":\"4597995121374396053\",\"px\":[[\"src\",\"https://www.googletagmanager.com/gtag/js?id=AW-741636602\"],[\"js\",\"window.dataLayer = window.dataLayer || [];\\nfunction gtag(){dataLayer.push(arguments);}\\ngtag('js', new Date());\\ngtag('config', 'AW-741636602');\\ngtag('event', 'SAFIVT', {'send_to': 'AW-741636602/SgO0CJSku6QbEPrz0eEC',\\n  'event_category': 'SAFIVT',\\n  'event_label': 'SAFIVT',\\n  'aw_remarketing_only': true\\n});\\n\"],[\"js\",\"!function(f,b,e,v,n,t,s)\\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\\nn.queue=[];t=b.createElement(e);t.async=!0;\\nt.src=v;s=b.getElementsByTagName(e)[0];\\ns.parentNode.insertBefore(t,s)}(window, document,'script',\\n'https://connect.facebook.net/en_US/fbevents.js');\\nfbq('init', \\\"841786121854019\\\");\\nfbq('trackSingle', \\\"841786121854019\\\", 'PageView');\\n\"],[\"js\",\"(function(w,d,t,r,u)\\n{\\n    var f,n,i;\\n    w[u]=w[u]||[],f=function()\\n    {\\n        var o={ti:\\\"97208581\\\"};\\n        o.q=w[u],w[u]=new UET(o),w[u].push(\\\"pageLoad\\\")\\n    },\\n    n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function()\\n    {\\n        var s=this.readyState;\\n        s&&s!==\\\"loaded\\\"&&s!==\\\"complete\\\"||(f(),n.onload=n.onreadystatechange=null)\\n    },\\n    i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)\\n})\\n(window,document,\\\"script\\\",\\\"//bat.bing.com/bat.js\\\",\\\"uetq\\\");\\n\"]]}"
+      }
+    ]
+  },
+  "cap": {
+    "xhr": [
+      {
+        "ts": 1796178734268,
+        "url": "https://sp-trk.com/i/cio6rr77?lc=https%3A%2F%2Fwww.e-sales.jp%2Feigyo-labo%2Fexcel-study-15115&hl=2&tp=0&if=0&au=w&ep=vvv&te=0&so=landscape-primary&bp=Linux%20x86_64&lg=en-US&sw=1440&sh=900&sl=0&st=0&sx=0&sy=0&ow=1440&oh=900&aw=1440&ah=900&cd=24&pr=1&tz=America%2FChicago&to=360&pc=12&dm=32&ss=1&ls=1&tu=4597995099882782119&iu=4597995099882782119&il=https%3A%2F%2Fwww.e-sales.jp%2Feigyo-labo%2Fexcel-study-15115&su=4597995099882782119&np=den&id=1&od=0&pe=0&gp=Google%20Inc.%20(Google)%7CANGLE%20(Google%2C%20Vulkan%201.3.0%20(SwiftShader%20Device%20(Subzero)%20(0x0000C0DE))%2C%20SwiftShader%20driver)&co=0&jv=0&ww=1440&wh=900&ne=4g&nr=0&nd=9.5&es=33&hq=1&cw=0&pb1=1684489967&pb2=1684489967&pn=-1364165692&pt=18&pd=0&t=01&a=1796178734242&r=4597995099882782119&o=h5gl5de89t7&et=26&n=pv",
+        "body": "undefined"
+      }
+    ],
+    "fetch": [],
+    "beacon": [],
+    "json": [],
+    "spd": {
+      "u": "4597995099949890985",
+      "init": true,
+      "d": []
+    }
+  }
+}

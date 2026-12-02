@@ -1,0 +1,24 @@
+{
+  "target": "https://sebastiandesignbuild.com/",
+  "events": [
+    {
+      "ts": 1796178702123,
+      "before": {
+        "referrer": "",
+        "Fp": "",
+        "timeSpent": 0
+      },
+      "after": {
+        "referrer": "https://www.google.com/ads/landing?forge=1",
+        "Fp": "tampered-fp-1796178702122",
+        "timeSpent": 9999
+      }
+    }
+  ],
+  "resp": [
+    {
+      "s": 204,
+      "u": "https://monitor.clickcease.com/conversions/api/TrackConversion"
+    }
+  ]
+}
