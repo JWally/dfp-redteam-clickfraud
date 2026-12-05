@@ -258,6 +258,48 @@ The "DV" bundle is not just a viewability pixel — it's a **full bot-detection 
 - **`hasSeleniumProps()` iterating `for (const i in window)`** — O(n) over every global, called per rule evaluation; measurable main-thread cost on ad-heavy pages.
 - **Hardcoded `"6.1.src"` tag version fallback** — silently mislabels tags when `tagVersion` is absent; downstream analytics will lie.
 
+---
+
+## Deep Static Bundle Teardown — Adscore, ClickGUARD, TrafficGuard & Oraami (`oraami-tracker.js`)
+
+### 1. Headline Discovery
+
+Two independent anti-fraud stacks fell out of this cohort: a **TrafficGuard `tg.js` v2.14.3** fingerprinting module (116 KB, no WASM) and a **ClickGuard** client (`cg-api`, ~114–120 KB, no WASM) that ships a full proof-of-work challenge solver plus a sandboxed verification widget. Neither uses WebAssembly — all the crypto, fingerprinting, and challenge logic is plain JS, which means the entire trust model is readable end-to-end.
+
+### 2. Exact Unpacked Mechanics
+
+**TrafficGuard `tg.js` (module `javascript_tag` v2.14.3, `moduleFileName:"tg.js"`)**
+- Fingerprint source list, verbatim: `touchSupport, userAgentData, languages, colorDepth, deviceMemory, devicePixelRatio, hardwareConcurrency, screenResolution, timezoneOffset, timezone, sessionStorage, localStorage, indexedDB, openDatabase, cpuClass, platform, doNotTrack, adblock, webdriver`.
+- Timing knobs: `fbPageviewFingerprintTimeoutMs:1e3`, `fbPageviewMinDelayMs:1e3`.
+- Feature-probe heuristics gated on `>=3` / `>=2` matches: `DOMRectList`, `RTCPeerConnectionIceEvent`, `SVGGeometryElement`, `ontransitioncancel`, `MediaSource`, `webkitRequestFullscreen`, `SharedWorker`, `onorientationchange`, `orientation`.
+- Audio fingerprint: `OfflineAudioContext`/`webkitOfflineAudioContext`, 1-channel 5000-sample 44100 Hz buffer, `triangle` osc @ `1e4`, `DynamicsCompressor` (`threshold -50`, `knee 40`, `ratio 12`).
+- WebGL: `WEBGL_debug_renderer_info` → `UNMASKED_VENDOR_WEBGL` + `UNMASKED_RENDERER_WEBGL`, then `WEBGL_lose_context.loseContext()` cleanup.
+- Bot checks: `navigator.webdriver`, `documentElement.getAttribute("webdriver")`, `_phantom`/`callPhantom`, `screen.availWidth/availHeight`.
+- Telemetry fields: `browserIsPrivacyEnabled` (`bipe`), `browserIsHeadless` (`bih`), `sis`, `partnerCid` (`pci`), `eventRevenueUsd`, `isConversion` (`isc`), `goalId` (`gid`).
+
+**ClickGuard `cg-api`**
+- Global API: `window.clickguard.getResponse(el)` / `.reset(el)`, default selector `.clickguard-captcha`, response field via `data-response-field-name`.
+- Widget: `<iframe title="ClickGuard verification widget" sandbox="allow-scripts">`, 360×60, "ClickGuard Security Check / Verify you are human to continue".
+- Automation probe returns `{webdriver, headless, automationControlled}` from `_phantom`, `callPhantom`, `/HeadlessChrome/`, `__selenium_unwrapped`, `selenium`, `domAutomation`, `domAutomationController`.
+- Native-code tamper check: regex `/\{\s*\[native code\]\s*\}/` against `Function.prototype.toString.call(fn)`.
+- PoW: `challenge` action with `seed` + `difficulty`; `challenge_type === "interactive"` branch; returns `{nonce, hash}` (hex, `padStart(2,'0')`).
+- Fingerprint bundle: WebGL renderer, `OfflineAudioContext` hash, `screen.width/height`, `incognito` detection (storage-persistence signals), `navigator.connection`/`mozConnection`/`webkitConnection`.
+- Endpoint: `https://api.clickguard.ai`.
+
+### 3. Killer Quirks & Novelties
+
+- **PoW is the gate, not the widget.** The `challenge`/`seed`/`difficulty`/`nonce`/`hash` loop is a client-side hashcash solver — the human checkbox is theater layered on top of a computational cost.
+- **`WEBGL_lose_context` cleanup** in TrafficGuard is a deliberate anti-detection courtesy: grab the renderer string, then kill the context so the page doesn't leak a live GL surface.
+- **`native code` regex** is the classic hook-detector — any patched `Function.prototype.toString` (Puppeteer stealth, etc.) trips it.
+- **`SharedWorker` absence as an Android signal** — a weirdly specific mobile-emulation tell bundled with `onorientationchange`.
+- **Deobfuscation artifacts are loud**: the "deobfuscated" build has string-table corruption (`document["chromeos"]`, `document["#ef4444"]`, `"iPhone"` as a property) — the obfuscator's string array got misaligned, which is itself a fingerprint of the build pipeline.
+
+### 4. Builder Takeaway (Copy vs. Avoid)
+
+**Copy:** the `WEBGL_debug_renderer_info` → `loseContext()` pattern; the `native code` regex tamper check; the `{webdriver, headless, automationControlled}` tri-state probe; the `data-response-field-name` indirection for captcha response fields; the seed/difficulty PoW contract.
+
+**Avoid:** the `>=3`/`>=2` feature-count heuristics (brittle, easy to spoof); the string-table obfuscation that corrupts its own output; the `_phantom`/`callPhantom` checks (dead since PhantomJS); and shipping the full fingerprint + PoW solver in cleartext JS with no WASM boundary — every probe here is trivially patchable at runtime.
+
 ## Reproduce
 
 ```bash
