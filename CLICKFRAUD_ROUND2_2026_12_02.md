@@ -337,3 +337,7 @@ auth" done mostly right.
 - `scripts/oraami-sweep.mjs`/`oraami-flush*.mjs` (Oraami boot + collect capture;
   run from the browser harness dir — creds via script tag attrs, none embedded)
 - Lunio: recon-only this round (account/deployment-gated).
+
+---
+
+> **2026-12-05 Deep Static RE Addendum:** Follow-up full-bundle static unpacking and re-validation findings are documented in [DEEP_STATIC_RE_2026_12_05.md](DEEP_STATIC_RE_2026_12_05.md) and integrated into [README.md](README.md).

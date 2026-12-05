@@ -324,3 +324,4 @@ Each script writes a timestamped JSON artifact to `results/` and a devtools scre
 ## License
 
 Research artifacts and writeups are provided for defensive and educational use. Do not use these scripts against properties you do not own or have written authorization to test. All vendor names are trademarks of their respective owners; this repo is independent research and is not affiliated with or endorsed by any vendor named.
+- **Deep static RE companion (2026-12-05):** [`DEEP_STATIC_RE_2026_12_05.md`](DEEP_STATIC_RE_2026_12_05.md)
